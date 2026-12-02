@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AFORTUNO | Jogo da Sorte</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #0b0b14;
+    --surface: #151523;
+    --surface-light: #202033;
+    --gold: #ffc83d;
+    --gold-dark: #e4a900;
+    --text: #fff;
+    --muted: #9292a8;
+    --green: #35d483;
+    --red: #ff5252;
+
+    --sidebar-width: 250px;
+}
+
+/* =====================================
+   ESTRUTURA PRINCIPAL DO SITE
+===================================== */
+
+body {
+    min-height: 100vh;
+    background: #0b0b14;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.app-container {
+    min-height: 100vh;
+    display: flex;
+}
+
+/* =====================================
+   MENU LATERAL
+===================================== */
+
+.sidebar {
+    width: var(--sidebar-width);
+    min-height: 100vh;
+    background: #11111e;
+    border-right: 1px solid rgba(255,255,255,.06);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 16px;
+    transition: transform .3s ease;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px 30px;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--gold);
+}
+
+.brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: rgba(255,200,61,.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.sidebar-label {
+    color: #66667c;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    padding: 0 12px;
+    margin-bottom: 12px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border-radius: 10px;
+    color: #a1a1b5;
+    font-size: 13px;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.sidebar .nav-link i {
+    font-size: 18px;
+}
+
+.sidebar .nav-link:hover {
+    background: rgba(255,255,255,.05);
+    color: white;
+}
+
+.sidebar .nav-link.active {
+    background: rgba(255,200,61,.12);
+    color: var(--gold);
+    border: 1px solid rgba(255,200,61,.13);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.06);
+}
+
+/* =====================================
+   ÁREA PRINCIPAL
+===================================== */
+
+.main-content {
+    width: calc(100% - var(--sidebar-width));
+    min-height: 100vh;
+    margin-left: var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(circle at top right, #25203c 0%, #0b0b14 48%);
+}
+
+/* =====================================
+   CABEÇALHO
+===================================== */
+
+.topbar {
+    height: 75px;
+    min-height: 75px;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    background: rgba(15,15,28,.65);
+}
+
+.menu-toggle {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255,255,255,.06);
+    color: white;
+    font-size: 23px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.welcome-user {
+    font-size: 13px;
+    color: #b5b5c7;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255,200,61,.13);
+    border: 1px solid rgba(255,200,61,.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 19px;
+}
+
+/* =====================================
+   CONTEÚDO DO JOGO
+===================================== */
+
+.game-content {
+    width: 100%;
+    padding: 35px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 520px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-shadow: 0 0 15px rgba(255,200,61,.35);
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.balance-card {
+    background: linear-gradient(135deg,#25243a,#171725);
+    border: 1px solid rgba(255,200,61,.25);
+    border-radius: 18px;
+    padding: 22px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.25);
+}
+
+.balance-label {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.balance-value {
+    color: var(--gold);
+    font-size: 32px;
+    font-weight: 900;
+    margin-top: 10px;
+}
+
+.points {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.game-card,
+.stats-card {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 22px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.section-title {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 22px;
+    line-height: 1.5;
+}
+
+.gift-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 22px 0;
+}
+
+.gift-button {
+    width: 52px;
+    height: 52px;
+    border: 1px solid rgba(255,200,61,.5);
+    border-radius: 12px;
+    background: #282338;
+    font-size: 25px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.gift-button:hover,
+.gift-button.selected {
+    background: #493817;
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(255,200,61,.25);
+    transform: scale(1.06);
+}
+
+.gift-name {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.multiplier-title {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 13px;
+}
+
+.multipliers {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 8px;
+}
+
+.multiplier {
+    background: var(--surface-light);
+    border: 1px solid transparent;
+    color: white;
+    padding: 13px 5px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.multiplier:hover {
+    background: #33334b;
+}
+
+.multiplier.active {
+    background: rgba(255,200,61,.13);
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.cost {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.cost strong {
+    color: var(--gold);
+}
+
+.send-button {
+    width: 100%;
+    margin-top: 23px;
+    padding: 17px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#ffd45a,#e5a900);
+    color: #201600;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.send-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255,200,61,.25);
+}
+
+.send-button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.result-area {
+    min-height: 70px;
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.result-message {
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--green);
+    animation: resultAnimation .5s ease;
+    line-height: 1.4;
+}
+
+.result-message.legendary {
+    color: var(--gold);
+    font-size: 22px;
+    text-shadow: 0 0 20px rgba(255,200,61,.4);
+}
+
+.result-message.error {
+    color: var(--red);
+    font-size: 14px;
+}
+
+@keyframes resultAnimation {
+    0% {opacity:0;transform:scale(.5)}
+    70% {transform:scale(1.12)}
+    100% {opacity:1;transform:scale(1)}
+}
+
+.opening {
+    animation: opening .8s ease infinite;
+}
+
+@keyframes opening {
+    0%,100% {transform:rotate(0) scale(1)}
+    25% {transform:rotate(-12deg) scale(1.1)}
+    50% {transform:rotate(12deg) scale(1.15)}
+    75% {transform:rotate(-8deg) scale(1.1)}
+}
+
+/* =====================================
+   ESTATÍSTICAS
+===================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 9px;
+    margin-top: 17px;
+}
+
+.stat {
+    background: var(--surface-light);
+    padding: 13px 10px;
+    border-radius: 11px;
+    text-align: left;
+}
+
+.stat-label {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 6px;
+}
+
+.stat-value {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.stat-value.gold {color:var(--gold)}
+.stat-value.green {color:var(--green)}
+.stat-value.red {color:var(--red)}
+
+.streak {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 14px;
+    line-height: 1.6;
+}
+
+.multiplier-stats {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 11px;
+}
+
+.multiplier-stats th,
+.multiplier-stats td {
+    padding: 9px 4px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    text-align: center;
+}
+
+.multiplier-stats th {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.multiplier-stats td {
+    color: #eee;
+}
+
+.note {
+    font-size: 11px;
+    color: #85859a;
+    line-height: 1.5;
+    margin-top: 15px;
+    text-align: left;
+}
+
+/* =====================================
+   RODAPÉ
+===================================== */
+
+.site-footer {
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,.06);
+    color: #66667c;
+    font-size: 11px;
+}
+
+/* =====================================
+   MENU MOBILE
+===================================== */
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    z-index: 999;
+}
+
+@media(max-width:850px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+    }
+
+    .main-content {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .topbar {
+        padding: 0 18px;
+    }
+
+    .game-content {
+        padding: 25px 15px;
+    }
+}
+
+@media(max-width:480px) {
+
+    .logo {
+        font-size: 32px;
+    }
+
+    .game-card,
+    .stats-card {
+        padding: 19px;
+    }
+
+    .balance-value {
+        font-size: 28px;
+    }
+
+    .multiplier-stats {
+        font-size: 10px;
+    }
+
+    .welcome-user {
+        font-size: 12px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="bi bi-grid-1x2-fill"></i>
+            </div>
+
+            <span>MeuSuportePopoo</span>
+        </div>
+
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="index.html" class="nav-link">
+                <i class="bi bi-house-door"></i>
+                <span>Início</span>
+            </a>
+
+            <a href="sobre.html" class="nav-link">
+                <i class="bi bi-person"></i>
+                <span>Sobre</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-grid"></i>
+                <span>Serviços</span>
+            </a>
+
+            <a href="http://wa.me/5563981263444" class="nav-link">
+                <i class="bi bi-envelope"></i>
+                <span>Contato</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-gear"></i>
+                <span>Configurações</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- CABEÇALHO -->
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="topbar-right">
+
+                <span class="welcome-user">Seja bem-vindo!</span>
+
+                <div class="user-avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- CONTEÚDO DO JOGO -->
+        <section class="game-content">
+
+            <main class="game-container">
+
+                <header class="header">
+                    <h1 class="logo">AFORTUNO</h1>
+                    <p class="subtitle">Sua sorte pode mudar a qualquer momento!</p>
+                </header>
+
+                <section class="balance-card">
+
+                    <div class="balance-label">Seu saldo</div>
+
+                    <div class="balance-value" id="balance">90.000</div>
+
+                    <div class="points">PONTOS</div>
+
+                </section>
+
+                <section class="game-card">
+
+                    <h2 class="section-title">Escolha seu presente</h2>
+
+                    <p class="section-description">
+                        Selecione o presente e sua multiplicação.
+                    </p>
+
+                    <div class="gift-area">
+
+                        <button class="gift-button selected" id="giftButton"
+                            type="button" aria-label="Selecionar Passe Pop">
+                            🎁
+                        </button>
+
+                    </div>
+
+                    <div class="gift-name">PASSE POP</div>
+
+                    <div style="margin-top:28px">
+
+                        <div class="multiplier-title">
+                            Escolha o multiplicador
+                        </div>
+
+                        <div class="multipliers">
+
+                            <button class="multiplier active" data-value="1" type="button">1x</button>
+
+                            <button class="multiplier" data-value="10" type="button">10x</button>
+
+                            <button class="multiplier" data-value="50" type="button">50x</button>
+
+                            <button class="multiplier" data-value="100" type="button">100x</button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="cost">
+                        Custo: <strong id="cost">100 pontos</strong>
+                    </div>
+
+                    <button class="send-button" id="sendButton" type="button">
+                        ENVIAR PRESENTE
+                    </button>
+
+                    <div class="result-area">
+                        <div id="result" aria-live="polite"></div>
+                    </div>
+
+                </section>
+
+                <section class="stats-card">
+
+                    <h2 class="section-title">Estatísticas desta sessão</h2>
+
+                    <p class="section-description">
+                        Os indicadores são reiniciados ao atualizar a página.
+                    </p>
+
+                    <div class="stats-grid">
+
+                        <div class="stat">
+                            <span class="stat-label">Jogadas</span>
+                            <span class="stat-value" id="stJogadas">0</span>
+                        </div>
+
+                        <div class="stat">
+                            <span class="stat-label">Vitórias</span>
+                            <span class="stat-value green" id="stVitorias">0</span>
+                        </div>
+
+                        <div class="stat">
+                            <span class="stat-label">Derrotas</span>
+                            <span class="stat-value red" id="stDerrotas">0</span>
+                        </div>
+
+                        <div class="stat">
+                            <span class="stat-label">Taxa de vitórias</span>
+                            <span class="stat-value" id="stTaxa">0%</span>
+                        </div>
+
+                        <div class="stat">
+                            <span class="stat-label">Total investido</span>
+                            <span class="stat-value" id="stInvestido">0</span>
+                        </div>
+
+                        <div class="stat">
+                            <span class="stat-label">Total premiado</span>
+                            <span class="stat-value gold" id="stPremiado">0</span>
+                        </div>
+
+                        <div class="stat">
+                            <span class="stat-label">Retorno (RTP observado)</span>
+                            <span class="stat-value" id="stRtp">0%</span>
+                        </div>
+
+                        <div class="stat">
+                            <span class="stat-label">Resultado líquido</span>
+                            <span class="stat-value" id="stLiquido">0</span>
+                        </div>
+
+                        <div class="stat">
+                            <span class="stat-label">Maior prêmio</span>
+                            <span class="stat-value gold" id="stMaior">0</span>
+                        </div>
+
+                        <div class="stat">
+                            <span class="stat-label">Saldo da sessão</span>
+                            <span class="stat-value" id="stSaldo">90.000</span>
+                        </div>
+
+                    </div>
+
+                    <div class="streak" id="stSequencia">
+                        Sequência atual: nenhuma
+                    </div>
+
+                    <table class="multiplier-stats">
+
+                        <thead>
+                            <tr>
+                                <th>Modo</th>
+                                <th>Jogadas</th>
+                                <th>Vitórias</th>
+                                <th>Derrotas</th>
+                                <th>Premiado</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabelaMultiplicadores"></tbody>
+
+                    </table>
+
+                    <p class="note">
+                        As sequências são apenas estatísticas: elas não determinam
+                        nem alteram a próxima jogada. Cada resultado é sorteado
+                        independentemente. As probabilidades e os pagamentos
+                        devem ser informados claramente aos participantes.
+                    </p>
+
+                </section>
+
+            </main>
+
+        </section>
+
+        <!-- RODAPÉ -->
+        <footer class="site-footer">
+            © 2026 MeuSistemaPopoo. Todos os direitos reservados ao Victor Jhonaran.
+        </footer>
+
+    </main>
+
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+/* =====================================
+   MENU LATERAL MOBILE
+===================================== */
+
+const sidebar = document.getElementById("sidebar");
+const menuToggle = document.getElementById("menuToggle");
+const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+menuToggle.addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+    sidebarOverlay.classList.toggle("show");
+});
+
+sidebarOverlay.addEventListener("click", () => {
+    sidebar.classList.remove("open");
+    sidebarOverlay.classList.remove("show");
+});
+
+document.querySelectorAll(".sidebar .nav-link").forEach(link => {
+    link.addEventListener("click", () => {
+        if (window.innerWidth <= 850) {
+            sidebar.classList.remove("open");
+            sidebarOverlay.classList.remove("show");
+        }
+    });
+});
+
+
+/* =====================================
+   SISTEMA ORIGINAL DO AFORTUNO
+===================================== */
+
+// DEMONSTRAÇÃO LOCAL: saldo, histórico e estatísticas reiniciam ao atualizar.
+// Em produção, saldo e sorteio precisam ser validados no servidor.
+
+const CONFIG = {
+    saldoInicial: 90000,
+    custoBase: 100,
+    chancePerda: 58
+};
+
+// Pesos normalizados entre os prêmios.
+// O multiplicador escala custo e prêmio.
+
+const PREMIOS = [
+    { valor: 125, peso: 4500 },
+    { valor: 150, peso: 2500 },
+    { valor: 200, peso: 1500 },
+    { valor: 250, peso: 800 },
+    { valor: 300, peso: 400 },
+    { valor: 500, peso: 200 },
+    { valor: 800, peso: 50 },
+    { valor: 1200, peso: 20 },
+    { valor: 2400, peso: 5 },
+    { valor: 5000, peso: 1 }
+];
+
+const balanceElement = document.getElementById("balance");
+const costElement = document.getElementById("cost");
+const resultElement = document.getElementById("result");
+const sendButton = document.getElementById("sendButton");
+const giftButton = document.getElementById("giftButton");
+
+let saldo = CONFIG.saldoInicial;
+let multiplicador = 1;
+let sorteando = false;
+let presenteSelecionado = true;
+
+function criarDadosModo() {
+    return {
+        jogadas: 0,
+        vitorias: 0,
+        derrotas: 0,
+        investido: 0,
+        premiado: 0
+    };
+}
+
+const ESTATISTICAS = {
+    totalJogadas: 0,
+    vitorias: 0,
+    derrotas: 0,
+    totalInvestido: 0,
+    totalPremiado: 0,
+    maiorPremio: 0,
+    sequenciaAtual: 0,
+    tipoSequencia: null,
+    maiorSequenciaVitorias: 0,
+    maiorSequenciaDerrotas: 0,
+
+    porMultiplicador: {
+        1: criarDadosModo(),
+        10: criarDadosModo(),
+        50: criarDadosModo(),
+        100: criarDadosModo()
+    }
+};
+
+function formatar(valor) {
+    return Math.round(valor).toLocaleString("pt-BR");
+}
+
+// Usa fonte criptograficamente segura do navegador para o sorteio local.
+
+function aleatorio(maximo) {
+    const array = new Uint32Array(1);
+
+    crypto.getRandomValues(array);
+
+    return (array[0] / 4294967296) * maximo;
+}
+
+function sortearPremio() {
+
+    if (aleatorio(100) < CONFIG.chancePerda) {
+        return 0;
+    }
+
+    const totalPesos = PREMIOS.reduce(
+        (soma, item) => soma + item.peso,
+        0
+    );
+
+    let n = aleatorio(totalPesos);
+
+    for (const item of PREMIOS) {
+
+        n -= item.peso;
+
+        if (n < 0) {
+            return item.valor;
+        }
+    }
+
+    return PREMIOS[PREMIOS.length - 1].valor;
+}
+
+function atualizarInterface() {
+
+    balanceElement.textContent = formatar(saldo);
+
+    const custo = CONFIG.custoBase * multiplicador;
+
+    costElement.textContent = formatar(custo) + " pontos";
+
+    sendButton.disabled =
+        sorteando ||
+        !presenteSelecionado ||
+        saldo < custo;
+
+    document.getElementById("stSaldo").textContent = formatar(saldo);
+}
+
+function atualizarEstatisticas() {
+
+    const s = ESTATISTICAS;
+
+    const taxa = s.totalJogadas
+        ? (s.vitorias / s.totalJogadas) * 100
+        : 0;
+
+    const rtp = s.totalInvestido
+        ? (s.totalPremiado / s.totalInvestido) * 100
+        : 0;
+
+    const liquido = s.totalPremiado - s.totalInvestido;
+
+    document.getElementById("stJogadas").textContent = formatar(s.totalJogadas);
+
+    document.getElementById("stVitorias").textContent = formatar(s.vitorias);
+
+    document.getElementById("stDerrotas").textContent = formatar(s.derrotas);
+
+    document.getElementById("stTaxa").textContent =
+        taxa.toFixed(1).replace(".", ",") + "%";
+
+    document.getElementById("stInvestido").textContent =
+        formatar(s.totalInvestido);
+
+    document.getElementById("stPremiado").textContent =
+        formatar(s.totalPremiado);
+
+    document.getElementById("stRtp").textContent =
+        rtp.toFixed(1).replace(".", ",") + "%";
+
+    const liquidoEl = document.getElementById("stLiquido");
+
+    liquidoEl.textContent =
+        (liquido > 0 ? "+" : "") + formatar(liquido);
+
+    liquidoEl.className =
+        "stat-value " +
+        (liquido > 0 ? "red" : liquido < 0 ? "green" : "");
+
+    document.getElementById("stMaior").textContent =
+        formatar(s.maiorPremio);
+
+    const seq = s.tipoSequencia
+        ? `${s.sequenciaAtual} ${
+            s.tipoSequencia === "vitoria"
+                ? "vitória(s)"
+                : "derrota(s)"
+        } consecutiva(s) · recordes: ${
+            s.maiorSequenciaVitorias
+        } vitórias / ${
+            s.maiorSequenciaDerrotas
+        } derrotas`
+        : "Sequência atual: nenhuma";
+
+    document.getElementById("stSequencia").textContent = seq;
+
+    const tbody = document.getElementById("tabelaMultiplicadores");
+
+    tbody.innerHTML = "";
+
+    [1, 10, 50, 100].forEach(m => {
+
+        const d = s.porMultiplicador[m];
+
+        const tr = document.createElement("tr");
+
+        [
+            m + "x",
+            d.jogadas,
+            d.vitorias,
+            d.derrotas,
+            formatar(d.premiado)
+        ].forEach(v => {
+
+            const td = document.createElement("td");
+
+            td.textContent = v;
+
+            tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+    });
+}
+
+function registrarJogada(custo, premio, modo) {
+
+    const s = ESTATISTICAS;
+
+    const ganhou = premio > 0;
+
+    const d = s.porMultiplicador[modo];
+
+    s.totalJogadas++;
+
+    s.totalInvestido += custo;
+
+    s.totalPremiado += premio;
+
+    s.maiorPremio = Math.max(s.maiorPremio, premio);
+
+    d.jogadas++;
+
+    d.investido += custo;
+
+    d.premiado += premio;
+
+    if (ganhou) {
+
+        s.vitorias++;
+
+        d.vitorias++;
+
+        s.sequenciaAtual =
+            s.tipoSequencia === "vitoria"
+                ? s.sequenciaAtual + 1
+                : 1;
+
+        s.tipoSequencia = "vitoria";
+
+        s.maiorSequenciaVitorias = Math.max(
+            s.maiorSequenciaVitorias,
+            s.sequenciaAtual
+        );
+
+    } else {
+
+        s.derrotas++;
+
+        d.derrotas++;
+
+        s.sequenciaAtual =
+            s.tipoSequencia === "derrota"
+                ? s.sequenciaAtual + 1
+                : 1;
+
+        s.tipoSequencia = "derrota";
+
+        s.maiorSequenciaDerrotas = Math.max(
+            s.maiorSequenciaDerrotas,
+            s.sequenciaAtual
+        );
+    }
+
+    atualizarEstatisticas();
+}
+
+function mostrarResultado(valor) {
+
+    resultElement.replaceChildren();
+
+    const mensagem = document.createElement("div");
+
+    mensagem.className =
+        "result-message" +
+        (valor >= 100000 ? " legendary" : "");
+
+    mensagem.textContent =
+        "💰 Você ganhou " + formatar(valor) + " pontos!";
+
+    resultElement.appendChild(mensagem);
+}
+
+function mostrarDerrota(custo) {
+
+    resultElement.replaceChildren();
+
+    const mensagem = document.createElement("div");
+
+    mensagem.className = "result-message error";
+
+    mensagem.textContent =
+        "😔 Você perdeu " + formatar(custo) + " pontos.";
+
+    resultElement.appendChild(mensagem);
+}
+
+function mostrarErro(texto) {
+
+    resultElement.replaceChildren();
+
+    const mensagem = document.createElement("div");
+
+    mensagem.className = "result-message error";
+
+    mensagem.textContent = texto;
+
+    resultElement.appendChild(mensagem);
+}
+
+giftButton.addEventListener("click", () => {
+
+    if (sorteando) return;
+
+    presenteSelecionado = !presenteSelecionado;
+
+    giftButton.classList.toggle(
+        "selected",
+        presenteSelecionado
+    );
+
+    atualizarInterface();
+});
+
+document.querySelectorAll(".multiplier").forEach(botao => {
+
+    botao.addEventListener("click", () => {
+
+        if (sorteando) return;
+
+        document.querySelectorAll(".multiplier").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        botao.classList.add("active");
+
+        multiplicador = Number(botao.dataset.value);
+
+        atualizarInterface();
+    });
+});
+
+async function enviarPresente() {
+
+    if (sorteando) return;
+
+    if (!presenteSelecionado) {
+        return mostrarErro("Selecione um presente.");
+    }
+
+    const modo = multiplicador;
+
+    const custo = CONFIG.custoBase * modo;
+
+    if (saldo < custo) {
+        return mostrarErro("Saldo insuficiente.");
+    }
+
+    sorteando = true;
+
+    saldo -= custo;
+
+    atualizarInterface();
+
+    resultElement.replaceChildren();
+
+    giftButton.classList.add("opening");
+
+    sendButton.textContent = "SORTEANDO...";
+
+    try {
+
+        await new Promise(resolve => setTimeout(resolve, 1000));
+
+        const premioBase = sortearPremio();
+
+        const premioFinal = premioBase * modo;
+
+        if (!Number.isSafeInteger(premioFinal)) {
+            throw new Error("Prêmio inválido.");
+        }
+
+        saldo += premioFinal;
+
+        registrarJogada(custo, premioFinal, modo);
+
+        if (premioFinal > 0) {
+            mostrarResultado(premioFinal);
+        } else {
+            mostrarDerrota(custo);
+        }
+
+    } catch (erro) {
+
+        console.error("Erro no sorteio:", erro);
+
+        // Devolve o custo se a operação local falhar antes de concluir.
+
+        saldo += custo;
+
+        mostrarErro(
+            "Não foi possível concluir o sorteio. Tente novamente."
+        );
+
+    } finally {
+
+        giftButton.classList.remove("opening");
+
+        sendButton.textContent = "ENVIAR PRESENTE";
+
+        sorteando = false;
+
+        atualizarInterface();
+    }
+}
+
+sendButton.addEventListener("click", enviarPresente);
+
+atualizarInterface();
+
+atualizarEstatisticas();
+
+</script>
+
+</body>
+</html>
