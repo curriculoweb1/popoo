@@ -1,1 +1,192 @@
-<h1>testando sistema</h1>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bem-vindo | Meu Site</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="bi bi-grid-1x2-fill"></i>
+            </div>
+            <span>MeuSite</span>
+        </div>
+
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="index.html" class="nav-link active">
+                <i class="bi bi-house-door"></i>
+                <span>Início</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-person"></i>
+                <span>Sobre</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-grid"></i>
+                <span>Serviços</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-envelope"></i>
+                <span>Contato</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="nav-link">
+                <i class="bi bi-gear"></i>
+                <span>Configurações</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- CABEÇALHO -->
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="topbar-right">
+                <span class="welcome-user">Seja bem-vindo!</span>
+                <div class="user-avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- CONTEÚDO -->
+        <section class="welcome-section">
+
+            <div class="welcome-content">
+
+                <div class="welcome-badge">
+                    <i class="bi bi-stars"></i>
+                    Bem-vindo ao nosso espaço
+                </div>
+
+                <h1>
+                    Olá! É um prazer
+                    <span>ter você aqui.</span>
+                </h1>
+
+                <p>
+                    Este é o nosso espaço digital. Explore as opções do menu
+                    lateral e descubra tudo o que preparamos para você.
+                </p>
+
+                <a href="#" class="btn-welcome">
+                    Começar agora
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="welcome-illustration">
+                <div class="illustration-card">
+                    <i class="bi bi-rocket-takeoff"></i>
+                    <h3>Novas possibilidades</h3>
+                    <p>Um espaço criado para novas experiências.</p>
+                </div>
+
+                <div class="floating-icon icon-one">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                </div>
+
+                <div class="floating-icon icon-two">
+                    <i class="bi bi-stars"></i>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CARDS -->
+        <section class="quick-access">
+
+            <div class="section-heading">
+                <h2>Explore nosso espaço</h2>
+                <p>Conheça algumas das opções disponíveis.</p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="access-card">
+                        <div class="access-icon">
+                            <i class="bi bi-person-badge"></i>
+                        </div>
+                        <h3>Sobre nós</h3>
+                        <p>Conheça melhor nossa história e proposta.</p>
+                        <i class="bi bi-arrow-up-right card-arrow"></i>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="access-card">
+                        <div class="access-icon">
+                            <i class="bi bi-grid-3x3-gap"></i>
+                        </div>
+                        <h3>Serviços</h3>
+                        <p>Explore nossas soluções e possibilidades.</p>
+                        <i class="bi bi-arrow-up-right card-arrow"></i>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="access-card">
+                        <div class="access-icon">
+                            <i class="bi bi-chat-dots"></i>
+                        </div>
+                        <h3>Contato</h3>
+                        <p>Entre em contato e fale conosco.</p>
+                        <i class="bi bi-arrow-up-right card-arrow"></i>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 MeuSite. Todos os direitos reservados.
+        </footer>
+
+    </main>
+
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
