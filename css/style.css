@@ -1,8 +1,8 @@
 :root {
     --primary: #635bff;
-    --sidebar: #171923;
-    --background: #f5f6fa;
-    --text: #252638;
+    --sidebar: #11121a;
+    --background: #0d0e14;
+    --text: #e5e6f0;
     --muted: #85899b;
 }
 
@@ -109,7 +109,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #e8e9ef;
+    border-bottom: 1px solid #252633;
 }
 
 .topbar-right {
@@ -126,7 +126,7 @@ body {
 .user-avatar {
     width: 40px;
     height: 40px;
-    background: #e8e7ff;
+    background: #29254a;
     color: var(--primary);
     border-radius: 50%;
     display: grid;
@@ -139,6 +139,7 @@ body {
     border: none;
     background: none;
     font-size: 26px;
+    color: var(--text);
 }
 
 /* WELCOME */
@@ -148,7 +149,7 @@ body {
     margin-top: 35px;
     padding: 50px;
     border-radius: 18px;
-    background: linear-gradient(120deg, #ecebff, #f5f4ff);
+    background: linear-gradient(120deg, #1b1a35, #171725);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -164,8 +165,8 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: var(--primary);
-    background: white;
+    color: #a29cff;
+    background: #29254a;
     padding: 9px 15px;
     border-radius: 30px;
     font-size: 12px;
@@ -186,7 +187,7 @@ body {
 }
 
 .welcome-content p {
-    color: #74778b;
+    color: #a1a3b5;
     font-size: 15px;
     line-height: 1.8;
     margin-bottom: 28px;
@@ -226,9 +227,9 @@ body {
     width: 220px;
     padding: 30px 20px;
     text-align: center;
-    background: white;
+    background: #20212d;
     border-radius: 20px;
-    box-shadow: 0 15px 40px #635bff20;
+    box-shadow: 0 15px 40px #00000040;
 }
 
 .illustration-card > i {
@@ -240,6 +241,7 @@ body {
     font-size: 16px;
     margin-top: 15px;
     font-weight: bold;
+    color: var(--text);
 }
 
 .illustration-card p {
@@ -252,12 +254,12 @@ body {
     position: absolute;
     width: 42px;
     height: 42px;
-    background: white;
-    color: var(--primary);
+    background: #252538;
+    color: #918aff;
     border-radius: 12px;
     display: grid;
     place-items: center;
-    box-shadow: 0 5px 20px #00000012;
+    box-shadow: 0 5px 20px #00000040;
 }
 
 .icon-one {
@@ -279,6 +281,7 @@ body {
 .section-heading h2 {
     font-size: 21px;
     font-weight: bold;
+    color: var(--text);
 }
 
 .section-heading p {
@@ -292,22 +295,23 @@ body {
     position: relative;
     height: 100%;
     padding: 25px;
-    background: white;
-    border: 1px solid #eeeef3;
+    background: #171821;
+    border: 1px solid #282936;
     border-radius: 14px;
     transition: .25s;
 }
 
 .access-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 30px #00000008;
+    box-shadow: 0 12px 30px #00000030;
+    border-color: #454078;
 }
 
 .access-icon {
     width: 45px;
     height: 45px;
-    background: #efeeff;
-    color: var(--primary);
+    background: #29254a;
+    color: #918aff;
     border-radius: 12px;
     display: grid;
     place-items: center;
@@ -318,6 +322,7 @@ body {
 .access-card h3 {
     font-size: 16px;
     font-weight: bold;
+    color: var(--text);
 }
 
 .access-card p {
