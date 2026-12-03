@@ -215,6 +215,10 @@
         /* BOTÃO */
 
         .send-button {
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
             width: 100%;
             margin-top: 25px;
             padding: 17px;
@@ -631,23 +635,54 @@ document.querySelectorAll(".sidebar .nav-link").forEach(link => link.addEventLis
             // Cada lista de 1.000 terá exatamente essa proporção.
             // =====================================================
             perdasPorMultiplicador: {
-                1:   0.52, // 1x:   520 perdas / 480 vitórias
-                10:  0.70, // 10x:  700 perdas / 300 vitórias
-                50:  0.85, // 50x:  850 perdas / 150 vitórias
-                100: 0.95  // 100x: 950 perdas /  50 vitórias
+                1:   0.60, // 1x:   600 perdas / 400 vitórias
+                10:  0.60, // 10x:  600 perdas / 400 vitórias
+                50:  0.70, // 50x:  700 perdas / 300 vitórias
+                100: 0.70  // 100x: 700 perdas / 300 vitórias
             },
 
             // =====================================================
-            // PRÊMIOS RAROS: EXATAMENTE 1 POR LISTA DE 1.000
+            // PRÊMIOS RAROS POR MULTIPLICADOR
+            // Sorteia uma quantidade entre quantidadeMinima e
+            // quantidadeMaxima em cada lista de 1.000 resultados.
             // Os valores abaixo são o prêmio FINAL exibido ao jogador.
-            // Em cada nova lista, um valor é escolhido aleatoriamente.
-            // Para desativar em um multiplicador, use uma lista vazia: [].
+            // Para desativar em um multiplicador, use valores: [].
             // =====================================================
             premiosRarosPorMultiplicador: {
-                1:   [],
-                10:  [],
-                50:  [100000, 300000],
-                100: [100000, 200000, 300000, 500000]
+                1: {
+                    quantidadeMinima: 1,
+                    quantidadeMaxima: 5,
+                    valores: [
+                        1000, 2000, 5000, 8000, 10000,
+                        15000, 20000, 25000, 50000,
+                        100000, 150000, 200000
+                    ]
+                },
+
+                10: {
+                    quantidadeMinima: 1,
+                    quantidadeMaxima: 3,
+                    valores: [
+                        5000,5500,6000,6500,7000,7500,8000,10000,12000,15000,17000,18000,22000,25000,27000,30000,32000,35000,38000,40000,50000,100000, 150000, 200000, 300000, 500000
+                    ]
+                },
+
+                50: {
+                    quantidadeMinima: 1,
+                    quantidadeMaxima: 3,
+                    valores: [
+                        100000, 150000, 200000, 22000,25000,27000,30000,32000,35000,38000,40000,50000,100000, 150000, 200000, 300000, 500000
+                    ]
+                },
+
+                100: {
+                    quantidadeMinima: 1,
+                    quantidadeMaxima: 3,
+                    valores: [
+                        100000, 200000, 300000, 500000,
+                        750000, 800000, 1000000, 1500000
+                    ]
+                }
             },
 
             // Pesos internos usados apenas para distribuir os tipos de prêmio.
@@ -940,6 +975,10 @@ document.querySelectorAll(".sidebar .nav-link").forEach(link => link.addEventLis
             return (array[0] / 4294967296) * maximo;
         }
 
+        function inteiroAleatorio(minimo, maximo) {
+            return minimo + Math.floor(numeroAleatorio(maximo - minimo + 1));
+        }
+
         function calcularFatorBalanceamento() {
             if (
                 BALANCEAMENTO.totalJogadas < CONFIG.minimoJogadasAjuste ||
@@ -986,16 +1025,15 @@ document.querySelectorAll(".sidebar .nav-link").forEach(link => link.addEventLis
             // aos prêmios altos. Isso reduz especialmente os presentes enormes
             // nas opções 50x e 100x.
             const penalidadePorMultiplicador = {
-                1: 0.8,
-                10: 0.10,
-                50: 0.20,
-                100: 0.30
+                1: 0.25,
+                10: 0.55,
+                50: 0.85,
+                100: 1.15
             };
-            const expoente = penalidadePorMultiplicador[multiplicadorSelecionado] ?? 0.60;
+            const expoente = penalidadePorMultiplicador[multiplicadorSelecionado] ?? 1.15;
 
-            // Os valores reservados para prêmios raros não podem sair também
-            // pelo sorteio comum. Eles serão inseridos uma única vez por lista.
-            const valoresRaros = CONFIG.premiosRarosPorMultiplicador[multiplicadorSelecionado] || [];
+            const configRaros = CONFIG.premiosRarosPorMultiplicador[multiplicadorSelecionado];
+            const valoresRaros = Array.isArray(configRaros?.valores) ? configRaros.valores : [];
 
             const premiosGanhos = premios
                 .filter(premio =>
@@ -1085,25 +1123,50 @@ document.querySelectorAll(".sidebar .nav-link").forEach(link => link.addEventLis
                     sortearPremio(modo, true) * modo;
             }
 
-            // Insere exatamente UM prêmio raro na lista inteira.
-            // O prêmio raro já é o valor final, portanto não é multiplicado
-            // novamente pelo multiplicador. A posição é aleatória e substitui
-            // um resultado vencedor comum, sem alterar a quantidade de perdas.
-            const premiosRaros = CONFIG.premiosRarosPorMultiplicador[modo] || [];
-            if (premiosRaros.length > 0) {
-                if (quantidadeGanhos < 1) {
-                    throw new Error(`A lista ${modo}x precisa ter ao menos uma vitória para incluir o prêmio raro.`);
+            // Insere uma quantidade sorteada de prêmios raros na lista inteira
+            // (entre quantidadeMinima e quantidadeMaxima). Cada prêmio raro já é
+            // o valor final, portanto não é multiplicado novamente pelo multiplicador,
+            // e substitui posições vencedoras distintas sem alterar as perdas.
+            const configRaros = CONFIG.premiosRarosPorMultiplicador[modo];
+            const valoresRaros = Array.isArray(configRaros?.valores) ? configRaros.valores : [];
+
+            if (configRaros && valoresRaros.length > 0) {
+                const minQtd = Number.isFinite(configRaros.quantidadeMinima)
+                    ? Math.max(0, Math.floor(configRaros.quantidadeMinima))
+                    : 0;
+                const maxQtd = Number.isFinite(configRaros.quantidadeMaxima)
+                    ? Math.max(minQtd, Math.floor(configRaros.quantidadeMaxima))
+                    : minQtd;
+
+                const quantidadeRaros = Math.min(
+                    inteiroAleatorio(minQtd, maxQtd),
+                    quantidadeGanhos
+                );
+
+                if (quantidadeRaros > 0 && quantidadeGanhos < quantidadeRaros) {
+                    throw new Error(`A lista ${modo}x precisa ter vitórias suficientes para incluir os prêmios raros.`);
                 }
 
-                const premioRaro = premiosRaros[
-                    Math.floor(numeroAleatorio(premiosRaros.length))
-                ];
-                const indiceVitoria = quantidadePerdas +
-                    Math.floor(numeroAleatorio(quantidadeGanhos));
-                resultados[indiceVitoria] = premioRaro;
+                // Embaralha os índices das posições vencedoras para escolher sem repetir
+                const indicesVitorias = [];
+                for (let i = 0; i < quantidadeGanhos; i++) {
+                    indicesVitorias.push(quantidadePerdas + i);
+                }
+                for (let i = indicesVitorias.length - 1; i > 0; i--) {
+                    const j = Math.floor(numeroAleatorio(i + 1));
+                    [indicesVitorias[i], indicesVitorias[j]] = [indicesVitorias[j], indicesVitorias[i]];
+                }
+
+                for (let k = 0; k < quantidadeRaros; k++) {
+                    const premioRaro = valoresRaros[
+                        Math.floor(numeroAleatorio(valoresRaros.length))
+                    ];
+                    const indiceAlvo = indicesVitorias[k];
+                    resultados[indiceAlvo] = premioRaro;
+                }
             }
 
-            // Embaralha para distribuir vitórias, perdas e prêmio raro.
+            // Embaralha para distribuir vitórias, perdas e prêmios raros.
             for (let i = resultados.length - 1; i > 0; i--) {
                 const j = Math.floor(numeroAleatorio(i + 1));
                 [resultados[i], resultados[j]] = [resultados[j], resultados[i]];
@@ -1375,11 +1438,127 @@ document.querySelectorAll(".sidebar .nav-link").forEach(link => link.addEventLis
         // EVENTO
         // =====================================
 
-        sendButton.addEventListener(
-            "click",
-            enviarPresente
-        );
+        // =====================================
+        // TOQUE RÁPIDO E ENVIO AUTOMÁTICO
+        // =====================================
 
+        const TEMPO_SEGURAR = 2000;
+        const INTERVALO_AUTO = 200;
+
+        let temporizadorPressao = null;
+        let intervaloAutomatico = null;
+        let pressionandoBotao = false;
+        let modoAutomatico = false;
+        let ignorarProximoClique = false;
+        let limpezaClique = null;
+
+        function pararEnvioAutomatico() {
+            if (intervaloAutomatico !== null) {
+                clearInterval(intervaloAutomatico);
+                intervaloAutomatico = null;
+            }
+        }
+
+        function enviarProximoAutomatico() {
+            // A sequência só continua enquanto o botão estiver pressionado.
+            if (!pressionandoBotao || !modoAutomatico) {
+                pararEnvioAutomatico();
+                return;
+            }
+
+            // Para automaticamente se não houver saldo ou se o botão estiver bloqueado.
+            if (sendButton.disabled) {
+                pararEnvioAutomatico();
+                return;
+            }
+
+            enviarPresente();
+
+            // enviarPresente() atualiza o botão sincronamente; se o saldo acabou,
+            // a interface o desabilita e a próxima verificação encerra a sequência.
+            if (sendButton.disabled) pararEnvioAutomatico();
+        }
+
+        function iniciarEnvioAutomatico() {
+            if (!pressionandoBotao || modoAutomatico || sendButton.disabled) return;
+
+            modoAutomatico = true;
+            ignorarProximoClique = true;
+
+            // Envia o primeiro presente imediatamente e continua a cada 200 ms,
+            // sem limite de quantidade, até o usuário soltar o botão.
+            enviarProximoAutomatico();
+
+            if (pressionandoBotao && modoAutomatico && !sendButton.disabled) {
+                intervaloAutomatico = setInterval(enviarProximoAutomatico, INTERVALO_AUTO);
+            }
+        }
+
+        function limparPressao() {
+            if (!pressionandoBotao && temporizadorPressao === null && intervaloAutomatico === null) return;
+
+            pressionandoBotao = false;
+
+            if (temporizadorPressao !== null) {
+                clearTimeout(temporizadorPressao);
+                temporizadorPressao = null;
+            }
+
+            pararEnvioAutomatico();
+            modoAutomatico = false;
+
+            // O click sintético após soltar um toque longo não deve gerar jogada extra.
+            if (limpezaClique !== null) clearTimeout(limpezaClique);
+            limpezaClique = setTimeout(() => {
+                ignorarProximoClique = false;
+                limpezaClique = null;
+            }, 500);
+        }
+
+        sendButton.addEventListener("pointerdown", (event) => {
+            if (sendButton.disabled || event.button !== 0) return;
+
+            pressionandoBotao = true;
+            modoAutomatico = false;
+
+            // Mantém o recebimento do pointerup mesmo se o ponteiro se deslocar.
+            if (sendButton.setPointerCapture && event.pointerId !== undefined) {
+                try { sendButton.setPointerCapture(event.pointerId); } catch (erro) {}
+            }
+
+            if (limpezaClique !== null) {
+                clearTimeout(limpezaClique);
+                limpezaClique = null;
+            }
+
+            temporizadorPressao = setTimeout(() => {
+                temporizadorPressao = null;
+                iniciarEnvioAutomatico();
+            }, TEMPO_SEGURAR);
+        });
+
+        sendButton.addEventListener("pointerup", limparPressao);
+        sendButton.addEventListener("pointercancel", limparPressao);
+        sendButton.addEventListener("lostpointercapture", limparPressao);
+
+        window.addEventListener("blur", limparPressao);
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) limparPressao();
+        });
+
+        // Clique/toque rápido continua enviando apenas um presente.
+        sendButton.addEventListener("click", () => {
+            if (ignorarProximoClique) {
+                ignorarProximoClique = false;
+                if (limpezaClique !== null) {
+                    clearTimeout(limpezaClique);
+                    limpezaClique = null;
+                }
+                return;
+            }
+
+            if (!modoAutomatico) enviarPresente();
+        });
 
         // =====================================
         // INICIALIZAÇÃO
