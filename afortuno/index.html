@@ -8,6 +8,31 @@
     <title>AFORTUNO | Jogo da Sorte</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* MOBILE MENU - PADRÃO SOBRE (max-width: 900px) */
+        @media (max-width: 900px) {
+            .app-container { display: block !important; }
+            .sidebar-overlay { display: none !important; }
+            .sidebar {
+                transform: translateX(-100%) !important;
+            }
+            .sidebar.show,
+            .sidebar.open { transform: translateX(0) !important; }
+            .main-content { margin-left: 0 !important; padding: 0 20px !important; }
+            .menu-toggle { display: block !important; }
+            .sidebar-overlay.show {
+                display: block !important;
+                position: fixed !important;
+                inset: 0 !important;
+                background: #00000070 !important;
+                z-index: 999 !important;
+            }
+        }
+        @media (max-width: 600px) {
+            .main-content { padding: 0 15px !important; }
+            .welcome-user { display: none !important; }
+        }
+    </style>
 </head>
 
 <body>

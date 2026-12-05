@@ -1186,27 +1186,57 @@ body {
 }
 
 /* =================================
-   MOBILE - GERAL TODAS AS PÁGINAS
+   MOBILE MENU - PADRÃO SOBRE (max-width: 900px)
 ================================= */
+@media (max-width: 900px) {
+    .sidebar-overlay {
+        display: none;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 0 20px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: #00000070;
+        z-index: 999;
+    }
+}
+
 @media (max-width: 600px) {
+    .welcome-section {
+        padding: 30px 22px;
+    }
+
+    .welcome-illustration {
+        display: none;
+    }
+
+    .welcome-content h1 {
+        font-size: 34px;
+    }
+
+    .welcome-user {
+        display: none;
+    }
+
     .main-content {
         padding: 0 15px;
-    }
-
-    .section-heading h2 {
-        font-size: 24px;
-    }
-
-    .btn-hero,
-    .btn-hero-outline,
-    .btn-cta,
-    .btn-cta-outline {
-        width: 100%;
-        max-width: none;
-    }
-
-    img {
-        max-width: 100%;
-        height: auto;
     }
 }
