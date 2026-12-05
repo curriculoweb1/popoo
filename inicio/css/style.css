@@ -613,9 +613,55 @@ body {
 }
 
 /* =================================
-   RESPONSIVO
+   RESPONSIVO - MENU MOBILE (ESSENCIAL)
 ================================= */
 @media (max-width: 900px) {
+    .app-container {
+        display: block;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 255px;
+        height: 100vh;
+        background: var(--sidebar);
+        color: white;
+        padding: 25px 18px;
+        display: flex;
+        flex-direction: column;
+        z-index: 1000;
+        transition: transform .3s ease;
+        transform: translateX(-100%);
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        min-height: 100vh;
+        padding: 0 20px;
+    }
+
+    .menu-toggle {
+        display: flex !important;
+    }
+
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.65);
+        z-index: 999;
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+    }
+
     .renda-content {
         grid-template-columns: 1fr;
         gap: 40px;
@@ -660,6 +706,27 @@ body {
 
     .cta-box {
         padding: 60px 16px;
+    }
+
+    .main-content {
+        padding: 0 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .btn-hero,
+    .btn-hero-outline,
+    .btn-cta,
+    .btn-cta-outline {
+        width: 100%;
+        max-width: none;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
     }
 }
 
@@ -1037,6 +1104,15 @@ body {
     border: 1px solid rgba(0, 210, 255, 0.2);
 }
 
+/* =================================
+   MOBILE - TIPOS DE LIVE
+================================= */
+@media (max-width: 600px) {
+    .tipos-live-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* TOPO SIMPLES (INDEX RAIZ - SEM MENU) */
 .topo-simples {
     height: 75px;
@@ -1062,4 +1138,75 @@ body {
     color: var(--cor-texto-suave);
     font-size: 14px;
     font-weight: 600;
+}
+
+/* =================================
+   MOBILE - TOPO SIMPLES (INDEX RAIZ)
+================================= */
+@media (max-width: 900px) {
+    .topo-simples {
+        height: 60px;
+        margin-bottom: 30px;
+    }
+
+    .topo-conteudo {
+        padding: 0 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 40px 16px;
+    }
+
+    .possibilidades {
+        padding: 60px 16px;
+    }
+
+    .renda {
+        padding: 60px 16px;
+    }
+
+    .cta-final {
+        padding: 60px 16px;
+    }
+
+    .cta-box {
+        padding: 60px 16px;
+    }
+
+    .topo-simples {
+        height: 60px;
+        margin-bottom: 30px;
+    }
+
+    .topo-conteudo {
+        padding: 0 16px;
+    }
+}
+
+/* =================================
+   MOBILE - GERAL TODAS AS PÁGINAS
+================================= */
+@media (max-width: 600px) {
+    .main-content {
+        padding: 0 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .btn-hero,
+    .btn-hero-outline,
+    .btn-cta,
+    .btn-cta-outline {
+        width: 100%;
+        max-width: none;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
 }
