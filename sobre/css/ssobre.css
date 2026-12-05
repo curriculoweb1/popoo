@@ -1,0 +1,268 @@
+/* =================================
+   CORREÇÃO DO CARROSSEL DE CONQUISTAS
+================================= */
+
+.achievements-carousel {
+    width: 100%;
+    max-width: 1050px;
+    margin: 30px auto;
+    overflow: hidden;
+}
+
+.achievements-carousel .carousel-inner {
+    border-radius: 16px;
+}
+
+.achievement-slide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 30px;
+    padding: 30px 65px 65px;
+    min-height: 400px;
+}
+
+/* ÁREA DA IMAGEM */
+.achievement-image {
+    width: 100%;
+    height: auto;
+    min-height: 300px;
+    max-height: 420px;
+    overflow: visible;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+}
+
+/* IMAGEM */
+.achievement-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    border-radius: 15px;
+}
+
+/* TEXTO */
+.achievement-description {
+    width: 100%;
+    padding: 15px;
+}
+
+.achievement-description h3 {
+    margin: 12px 0;
+}
+
+.achievement-description p {
+    line-height: 1.7;
+}
+
+/* CONTROLES */
+.achievements-carousel .carousel-control-prev,
+.achievements-carousel .carousel-control-next {
+    width: 45px;
+}
+
+/* =================================
+   TABLETS
+=============================== */
+
+@media (max-width: 900px) {
+
+    .achievement-slide {
+        gap: 20px;
+        padding: 25px 50px 60px;
+    }
+
+    .achievement-image {
+        height: auto;
+        min-height: 250px;
+    }
+
+    .achievement-image img {
+        max-height: none;
+    }
+
+}
+
+/* =================================
+   CELULARES
+=============================== */
+
+@media (max-width: 650px) {
+
+    .achievement-slide {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 20px 35px 65px;
+    }
+
+    .achievement-image {
+        height: auto;
+        min-height: 220px;
+    }
+
+    .achievement-image img {
+        max-height: none;
+    }
+
+    .achievement-description {
+        padding: 10px 5px;
+        text-align: center;
+    }
+
+}
+
+/* =================================
+   O QUE POSSO ENSINAR
+================================= */
+
+.learning-section {
+    padding: 60px 20px;
+    background: #0f0f18;
+}
+
+.section-tag {
+    display: inline-block;
+    background: rgba(99, 91, 255, 0.15);
+    color: #a29cff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto 40px;
+}
+
+.learning-card {
+    background: #171821;
+    border: 1px solid #282936;
+    padding: 32px 24px;
+    border-radius: 18px;
+    transition: 0.35s;
+    display: flex;
+    flex-direction: column;
+}
+
+.learning-card:hover {
+    transform: translateY(-6px);
+    border-color: #635bff;
+    box-shadow: 0 12px 40px rgba(99, 91, 255, 0.2);
+}
+
+.learning-icon {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, rgba(99, 91, 255, 0.2), rgba(162, 156, 255, 0.2));
+    border: 1px solid rgba(99, 91, 255, 0.3);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #a29cff;
+    margin-bottom: 20px;
+}
+
+.learning-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #e5e6f0;
+    margin-bottom: 12px;
+}
+
+.learning-card p {
+    font-size: 14px;
+    color: #a1a3b5;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.learning-highlight {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #171821;
+    border: 1px solid #282936;
+    border-left: 4px solid #635bff;
+    border-radius: 16px;
+    padding: 32px 28px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.learning-highlight i {
+    color: #635bff;
+    font-size: 32px;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+.learning-highlight h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #e5e6f0;
+    margin-bottom: 12px;
+}
+
+.learning-highlight p {
+    color: #a1a3b5;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .learning-section {
+        padding: 40px 20px;
+    }
+
+    .learning-highlight {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .learning-highlight i {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .learning-section {
+        padding: 30px 16px;
+    }
+
+    .learning-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =================================
+   FOTO DO TUTOR (SOBRE)
+================================= */
+
+.tutor-photo-card img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 15px;
+    border: 3px solid #635bff;
+    box-shadow: 0 4px 12px #00000040;
+}
+

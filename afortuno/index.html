@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AFORTUNO | Jogo da Sorte</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<div class="app-container">
+ <aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand"><div class="brand-icon"><i class="bi bi-grid-1x2-fill"></i></div><span>MeuSuportePopoo</span></div>
+  <div class="sidebar-label">MENU PRINCIPAL</div>
+  <nav class="sidebar-nav">
+   <a href="../inicio/index.html" class="nav-link"><i class="bi bi-house-door"></i><span>Início</span></a>
+   <a href="../sobre/index.html" class="nav-link"><i class="bi bi-person"></i><span>Sobre</span></a>
+   <a href="../transmissaoen/transmissao.html" class="nav-link"><i class="bi bi-broadcast"></i><span>Transmissão</span></a>
+   <a href="index.html" class="nav-link active"><i class="bi bi-grid"></i><span>Afortuno</span></a>
+   <a href="wa.me/5563981263444" class="nav-link"><i class="bi bi-envelope"></i><span>Contato</span></a>
+  </nav>
+  <div class="sidebar-bottom"><a href="#" class="nav-link"><i class="bi bi-gear"></i><span>Configurações</span></a></div>
+ </aside>
+ <main class="main-content">
+  <header class="topbar">
+   <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu"><i class="bi bi-list"></i></button>
+   <div class="topbar-right"><span class="welcome-user">Seja bem-vindo!</span><div class="user-avatar"><i class="bi bi-person-fill"></i></div></div>
+  </header>
+  <section class="game-content"><main class="game-container">
+
+        <header class="header">
+
+            <h1 class="logo">AFORTUNO</h1>
+
+            <p class="subtitle">
+                Sua sorte pode mudar a qualquer momento!
+            </p>
+
+        </header>
+
+
+        <!-- EXPLICAÇÃO DO JOGO -->
+        <section class="game-explain">
+            <div class="explain-card">
+                <div class="explain-title">
+                    <i class="bi bi-info-circle"></i>
+                    <span>Como funciona o Afortuno</span>
+                </div>
+                <div class="explain-text">
+                    O Afortuno é um <strong>jogo da sorte</strong> onde você escolhe um presente e um multiplicador, envia o presente e aguarda o resultado. Cada jogada custa pontos e, se vencer, seu saldo é premiado conforme o multiplicador escolhido.
+                </div>
+                <div class="explain-simulator">
+                    <i class="bi bi-controller"></i>
+                    <strong>Simulador de treino</strong>
+                </div>
+                <div class="explain-warning">
+                    ⚠️ <strong>Atenção:</strong> este é um <strong>simulador</strong>. Você pode treinar o quanto quiser, mas os pontos e premiações <strong>não são reais</strong> e <strong>não podem ser sacados ou retirados</strong>. É apenas para praticar e entender como o jogo funciona.
+                </div>
+            </div>
+        </section>
+
+        <section class="balance-card">
+
+            <div class="balance-label">
+                Seu saldo
+            </div>
+
+            <div class="balance-value" id="balance">
+                90.000
+            </div>
+
+            <div class="points">
+                PONTOS
+            </div>
+
+        </section>
+
+
+        <section class="game-card">
+
+            <h2 class="section-title">
+                Escolha seu presente
+            </h2>
+
+            <p class="section-description">
+                Selecione o presente e sua multiplicação.
+            </p>
+
+
+            <div class="gift-area">
+
+                <button
+                    class="gift-button selected"
+                    id="giftButton"
+                    type="button"
+                    aria-label="Selecionar Passe Pop"
+                >
+                    🎁
+                </button>
+
+            </div>
+
+            <div class="gift-name">
+                PASSE POP
+            </div>
+
+
+            <div style="margin-top: 30px">
+
+                <div class="multiplier-title">
+                    Escolha o multiplicador
+                </div>
+
+                <div class="multipliers">
+
+                    <button class="multiplier active"
+                        data-value="1" type="button">
+                        1x
+                    </button>
+
+                    <button class="multiplier"
+                        data-value="10" type="button">
+                        10x
+                    </button>
+
+                    <button class="multiplier"
+                        data-value="50" type="button">
+                        50x
+                    </button>
+
+                    <button class="multiplier"
+                        data-value="100" type="button">
+                        100x
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="cost">
+
+                Custo:
+                <strong id="cost">100 pontos</strong>
+
+            </div>
+
+
+            <button
+                class="send-button"
+                id="sendButton"
+                type="button"
+            >
+                ENVIAR PRESENTE
+            </button>
+
+
+            <div class="result-area">
+
+                <div id="result" aria-live="polite"></div>
+
+            </div>
+
+        </section>
+
+
+        <section class="stats-card" aria-labelledby="statsTitle">
+            <h2 class="stats-title" id="statsTitle">📊 Estatísticas da sessão</h2>
+            <div class="stats-grid">
+                <div class="stat-item"><span class="stat-label">Jogadas</span><strong class="stat-value" id="statJogadas">0</strong></div>
+                <div class="stat-item"><span class="stat-label">Taxa de vitória</span><strong class="stat-value gold" id="statTaxa">0%</strong></div>
+                <div class="stat-item"><span class="stat-label">Vitórias</span><strong class="stat-value green" id="statVitorias">0</strong></div>
+                <div class="stat-item"><span class="stat-label">Derrotas</span><strong class="stat-value red" id="statDerrotas">0</strong></div>
+                <div class="stat-item"><span class="stat-label">Total investido</span><strong class="stat-value" id="statInvestido">0</strong></div>
+                <div class="stat-item"><span class="stat-label">Total premiado</span><strong class="stat-value gold" id="statPremiado">0</strong></div>
+                <div class="stat-item"><span class="stat-label">Retorno (RTP)</span><strong class="stat-value" id="statRtp">0%</strong></div>
+                <div class="stat-item"><span class="stat-label">Resultado líquido</span><strong class="stat-value" id="statLiquido">0</strong></div>
+                <div class="stat-item"><span class="stat-label">Maior prêmio</span><strong class="stat-value gold" id="statMaiorPremio">0</strong></div>
+                <div class="stat-item"><span class="stat-label">Sequência atual</span><strong class="stat-value" id="statSequencia">—</strong></div>
+            </div>
+            <div class="stats-table-wrap">
+                <table class="stats-table">
+                    <thead><tr><th>Multiplicador</th><th>Jogadas</th><th>Vitórias</th><th>Derrotas</th><th>Investido</th><th>Premiado</th></tr></thead>
+                    <tbody id="statsPorMultiplicador">
+                        <tr><td>1x</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>10x</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>50x</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>100x</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="stats-note">Estatísticas temporárias: reiniciam ao atualizar a página.</p>
+        </section>
+
+        </main></section>
+  <footer class="site-footer">© 2026 MeuSistemaPopoo. Todos os direitos reservados ao Victor Jhonaran.</footer>
+ </main>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+
+</html>
