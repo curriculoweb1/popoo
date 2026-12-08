@@ -35,7 +35,14 @@
     <main class="main-content">
         <header class="topbar">
             <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><i class="bi bi-list"></i></button>
-            <div class="topbar-right"><span class="welcome-user">Transmissão ao Vivo</span><div class="user-avatar"><i class="bi bi-person-fill"></i></div></div>
+            <div class="topbar-right"><span class="welcome-user">Bem-vindo ao MeuSuportePopoo</span><div class="perfil-topo">
+                <img class="perfil-foto" src="../image/FB_IMG_1682228958776.jpg" alt="Foto de perfil">
+                <div class="perfil-info">
+                    <span class="perfil-nome">Meu Marido 😍</span>
+                    <button class="perfil-id" type="button" data-id="29413963" title="Copiar ID">ID: 29413963 <i class="bi bi-copy" aria-hidden="true"></i></button>
+                    <span class="perfil-siga"><i class="bi bi-person-plus" aria-hidden="true"></i> Siga-me</span>
+                </div>
+            </div></div>
         </header>
 
         <!-- HERO DA PÁGINA -->
@@ -113,6 +120,10 @@
                     <span class="possib-destaque">VIVER ou FESTA</span>
                     <div class="carrossel-modos-item">
                         <div id="modosCarousel" class="carousel slide modos-carousel" data-bs-touch="true">
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#modosCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Modo VIVER"></button>
+                                <button type="button" data-bs-target="#modosCarousel" data-bs-slide-to="1" aria-label="Modo FESTA"></button>
+                            </div>
                             <div class="carousel-inner">
                                 <div class="carousel-item active">
                                     <img src="../image/modo viver.jpeg" alt="Tela do Popoo Live no modo VIVER" loading="lazy" decoding="async">

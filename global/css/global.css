@@ -37,6 +37,86 @@
     transform: none;
 }
 
+/* PERFIL NO CABEÇALHO */
+
+.perfil-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.perfil-foto {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #635bff;
+    display: block;
+}
+
+.perfil-info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    line-height: 1.25;
+}
+
+.perfil-nome {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--text, #e5e6f0);
+    white-space: nowrap;
+}
+
+.perfil-id {
+    border: 1px solid rgba(162, 156, 255, 0.4);
+    background: rgba(162, 156, 255, 0.14);
+    border-radius: 999px;
+    padding: 3px 10px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 800;
+    color: #cfc9ff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.perfil-id:hover {
+    background: rgba(162, 156, 255, 0.28);
+    color: #fff;
+}
+
+.perfil-siga {
+    font-size: 12px;
+    font-weight: 800;
+    color: #a29cff;
+}
+
+@media (max-width: 600px) {
+    .perfil-foto {
+        width: 38px;
+        height: 38px;
+    }
+
+    .perfil-nome {
+        font-size: 13px;
+    }
+
+    .perfil-id {
+        font-size: 11px;
+        padding: 2px 8px;
+    }
+
+    .perfil-siga {
+        font-size: 10px;
+    }
+}
+
 /* ANIMAÇÕES GLOBAIS (feitas em CSS, sem imagens animadas) */
 
 @keyframes flutuar {
@@ -142,7 +222,7 @@
 .btn-topo {
     position: fixed;
     right: 20px;
-    bottom: 20px;
+    bottom: 84px;
     width: 48px;
     height: 48px;
     border: none;
@@ -165,6 +245,80 @@
     opacity: 1;
     pointer-events: auto;
     transform: none;
+}
+
+/* PAINEL DE DOAÇÃO FIXO */
+
+.painel-doacao {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1040;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: rgba(17, 18, 26, 0.96);
+    border-top: 1px solid rgba(162, 156, 255, 0.35);
+    backdrop-filter: blur(6px);
+    color: #cfd0de;
+    font-size: 12.5px;
+    line-height: 1.45;
+    text-align: center;
+}
+
+.doacao-texto {
+    margin: 0;
+}
+
+.doacao-id {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: rgba(162, 156, 255, 0.2);
+    border: 1px solid rgba(162, 156, 255, 0.5);
+    color: #e4e1ff;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s, color 0.2s;
+}
+
+.doacao-id:hover {
+    background: rgba(162, 156, 255, 0.35);
+    color: #fff;
+}
+
+body.tem-painel-doacao {
+    padding-bottom: 64px;
+}
+
+@media (min-width: 901px) {
+    body.tem-sidebar .painel-doacao {
+        left: 255px;
+    }
+}
+
+@media (max-width: 600px) {
+    .painel-doacao {
+        padding: 8px 12px;
+        font-size: 11.5px;
+        text-align: left;
+    }
+
+    .btn-topo {
+        bottom: 104px;
+    }
+
+    body.tem-painel-doacao {
+        padding-bottom: 84px;
+    }
 }
 
 /* ACESSIBILIDADE: MENOS MOVIMENTO */

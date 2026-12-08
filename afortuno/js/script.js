@@ -15,6 +15,30 @@ sidebarOverlay.addEventListener("click", () => setMenu(false));
 document.addEventListener("keydown", (event) => {
  if (event.key === "Escape") setMenu(false);
 });
+
+// Copiar o ID de perfil (cabeçalho e rodapé de doação).
+document.querySelectorAll("[data-id]").forEach(botao => {
+ botao.addEventListener("click", async () => {
+  const id = botao.dataset.id;
+  let ok = false;
+  try {
+   await navigator.clipboard.writeText(id);
+   ok = true;
+  } catch (erro) {
+   const area = document.createElement("textarea");
+   area.value = id;
+   area.style.position = "fixed";
+   area.style.opacity = "0";
+   document.body.appendChild(area);
+   area.select();
+   ok = document.execCommand("copy");
+   area.remove();
+  }
+  const original = botao.innerHTML;
+  botao.innerHTML = ok ? 'ID copiado! <i class="bi bi-check2"></i>' : 'Não foi possível copiar';
+  setTimeout(() => { botao.innerHTML = original; }, 1600);
+ });
+});
 document.querySelectorAll(".sidebar .nav-link").forEach(link => link.addEventListener("click", () => {
  if (window.innerWidth <= 850) { sidebar.classList.remove("open"); sidebarOverlay.classList.remove("show"); }
 }));

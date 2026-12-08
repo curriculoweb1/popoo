@@ -5,6 +5,9 @@ document.addEventListener("DOMContentLoaded", () => {
     iniciarRevelacao();
     iniciarContadores();
     iniciarBtnTopo();
+    iniciarCarrosseis();
+    iniciarPainelDoacao();
+    iniciarCopiaId();
     iniciarMenu();
 });
 
@@ -69,6 +72,60 @@ function iniciarRevelacao() {
         elemento.style.transitionDelay = `${(indice % 4) * 60}ms`;
         observador.observe(elemento);
     });
+}
+
+function iniciarCopiaId() {
+    const copiar = async (texto) => {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(texto);
+            return true;
+        }
+        // Alternativa para quando a área de transferência moderna não está disponível.
+        const area = document.createElement("textarea");
+        area.value = texto;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        let ok = false;
+        try {
+            ok = document.execCommand("copy");
+        } catch (erro) {
+            ok = false;
+        }
+        area.remove();
+        return ok;
+    };
+
+    document.querySelectorAll("[data-id]").forEach(botao => {
+        botao.addEventListener("click", async () => {
+            const ok = await copiar(botao.dataset.id);
+            const original = botao.innerHTML;
+            botao.innerHTML = ok
+                ? 'ID copiado! <i class="bi bi-check2" aria-hidden="true"></i>'
+                : 'Não foi possível copiar';
+            setTimeout(() => {
+                botao.innerHTML = original;
+            }, 1600);
+        });
+    });
+}
+
+function iniciarPainelDoacao() {
+    const painel = document.createElement("div");
+    painel.className = "painel-doacao";
+    painel.setAttribute("role", "complementary");
+    painel.setAttribute("aria-label", "Apoie o projeto");
+    painel.innerHTML = `
+        <p class="doacao-texto">💝 Faça sua doação no nosso perfil da Popoo com qualquer presente, se essas informações te ajudaram. <button class="doacao-id" type="button" data-id="29413963" title="Copiar ID">ID: 29413963 <i class="bi bi-copy" aria-hidden="true"></i></button></p>
+    `;
+    document.body.appendChild(painel);
+    document.body.classList.add("tem-painel-doacao");
+
+    if (document.getElementById("sidebar")) {
+        document.body.classList.add("tem-sidebar");
+    }
 }
 
 function iniciarMenu() {
@@ -170,5 +227,39 @@ function iniciarBtnTopo() {
     botao.addEventListener("click", () => {
         const reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({ top: 0, behavior: reduzMovimento ? "auto" : "smooth" });
+    });
+}
+
+function iniciarCarrosseis() {
+    // Reforço simples: se o Bootstrap não carregar (ex.: sem internet),
+    // setas e indicadores continuam trocando os slides.
+    document.querySelectorAll(".carousel").forEach(carrossel => {
+        const itens = [...carrossel.querySelectorAll(".carousel-item")];
+        if (itens.length < 2) return;
+
+        let atual = Math.max(0, itens.findIndex(item => item.classList.contains("active")));
+
+        const mostrar = (indice) => {
+            atual = (indice + itens.length) % itens.length;
+            itens.forEach((item, i) => item.classList.toggle("active", i === atual));
+            carrossel.querySelectorAll(".carousel-indicators [data-bs-slide-to]").forEach((botao, i) => {
+                botao.classList.toggle("active", i === atual);
+                botao.setAttribute("aria-current", i === atual ? "true" : "false");
+            });
+        };
+
+        carrossel.querySelectorAll("[data-bs-slide]").forEach(botao => {
+            botao.addEventListener("click", () => {
+                if (window.bootstrap) return;
+                mostrar(atual + (botao.dataset.bsSlide === "prev" ? -1 : 1));
+            });
+        });
+
+        carrossel.querySelectorAll("[data-bs-slide-to]").forEach(botao => {
+            botao.addEventListener("click", () => {
+                if (window.bootstrap) return;
+                mostrar(Number(botao.dataset.bsSlideTo));
+            });
+        });
     });
 }
