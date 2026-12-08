@@ -4,13 +4,16 @@
 const sidebar = document.getElementById("sidebar");
 const menuToggle = document.getElementById("menuToggle");
 const sidebarOverlay = document.getElementById("sidebarOverlay");
-menuToggle.addEventListener("click", () => {
- sidebar.classList.toggle("open");
- sidebarOverlay.classList.toggle("show");
-});
-sidebarOverlay.addEventListener("click", () => {
- sidebar.classList.remove("open");
- sidebarOverlay.classList.remove("show");
+const setMenu = (open) => {
+ sidebar.classList.toggle("open", open);
+ sidebarOverlay.classList.toggle("show", open);
+ menuToggle.setAttribute("aria-expanded", String(open));
+ menuToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+};
+menuToggle.addEventListener("click", () => setMenu(!sidebar.classList.contains("open")));
+sidebarOverlay.addEventListener("click", () => setMenu(false));
+document.addEventListener("keydown", (event) => {
+ if (event.key === "Escape") setMenu(false);
 });
 document.querySelectorAll(".sidebar .nav-link").forEach(link => link.addEventListener("click", () => {
  if (window.innerWidth <= 850) { sidebar.classList.remove("open"); sidebarOverlay.classList.remove("show"); }

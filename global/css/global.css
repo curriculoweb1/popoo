@@ -1,4 +1,2 @@
-@import url("../css/variables.css");
-@import url("../css/reset.css");
-@import url("../css/layout.css");
-@import url("../css/components.css");
+/* Estilos globais compartilhados.
+   As páginas hoje carregam seus próprios CSS em css/style.css. */

@@ -3,6 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aprenda passo a passo como fazer live no Popoo Live pelo celular: tipos de transmissão, configurações, layouts e dicas para engajar sua audiência.">
+    <meta name="theme-color" content="#0d0e14">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="MeuSuportePopoo">
+    <meta property="og:title" content="Transmissões ao Vivo | Popoo Live">
+    <meta property="og:description" content="Aprenda passo a passo como fazer live no Popoo Live pelo celular: tipos de transmissão, configurações, layouts e dicas para engajar sua audiência.">
+    <meta name="twitter:card" content="summary">
     <title>Transmissões ao Vivo | Popoo Live</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
@@ -13,19 +22,18 @@
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-brand"><div class="brand-icon"><i class="bi bi-grid-1x2-fill"></i></div><span>MeuSuportePopoo</span></div>
         <div class="sidebar-label">MENU PRINCIPAL</div>
-        <nav class="sidebar-nav">
+        <nav class="sidebar-nav" aria-label="Menu principal">
             <a href="../inicio/index.html" class="nav-link"><i class="bi bi-house-door"></i><span>Início</span></a>
             <a href="../sobre/index.html" class="nav-link"><i class="bi bi-person"></i><span>Sobre</span></a>
-            <a href="transmissao.html" class="nav-link active"><i class="bi bi-broadcast"></i><span>Transmissão</span></a>
+            <a href="transmissao.html" class="nav-link active" aria-current="page"><i class="bi bi-broadcast"></i><span>Transmissão</span></a>
             <a href="../afortuno/index.html" class="nav-link"><i class="bi bi-grid"></i><span>Afortuno</span></a>
-            <a href="wa.me/5563981263444" class="nav-link"><i class="bi bi-envelope"></i><span>Contato</span></a>
+            <a href="https://wa.me/5563981263444" class="nav-link"><i class="bi bi-envelope"></i><span>Contato</span></a>
         </nav>
-        <div class="sidebar-bottom"><a href="#" class="nav-link"><i class="bi bi-gear"></i><span>Configurações</span></a></div>
     </aside>
 
     <main class="main-content">
         <header class="topbar">
-            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu"><i class="bi bi-list"></i></button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><i class="bi bi-list"></i></button>
             <div class="topbar-right"><span class="welcome-user">Transmissão ao Vivo</span><div class="user-avatar"><i class="bi bi-person-fill"></i></div></div>
         </header>
 
@@ -52,17 +60,18 @@
             <div class="tipos-live-grid">
                 <div class="tipo-card">
                     <div class="tipo-icon"><i class="bi bi-mic"></i></div>
-                    <h3>Live de Voz</h3>
-                    <p>Também conhecida como <strong>live de caderinha</strong>. Você transmite apenas áudio, sem mostrar o rosto. Ideal para conversar, cantar, contar histórias ou simplesmente bater papo com a galera.</p>
+                    <h3>Live de Voz (FESTA)</h3>
+                    <p>Também conhecida como <strong>live de caderinha</strong>. No app ela aparece com o nome <strong>FESTA</strong>. Você transmite apenas áudio, sem mostrar o rosto. Ideal para conversar, cantar, contar histórias ou simplesmente bater papo com a galera.</p>
                     <span class="tipo-destaque">Somente voz</span>
                 </div>
                 <div class="tipo-card">
                     <div class="tipo-icon"><i class="bi bi-camera-video"></i></div>
-                    <h3>Live de Rosto</h3>
-                    <p>A live tradicional, onde você aparece na câmera do celular. Mostre quem você é, interaja visualmente com os espectadores e crie uma conexão mais próxima com sua audiência.</p>
+                    <h3>Live de Rosto (VIVER)</h3>
+                    <p>A live tradicional, onde você aparece na câmera do celular. No app ela aparece com o nome <strong>VIVER</strong>. Mostre quem você é, interaja visualmente com os espectadores e crie uma conexão mais próxima com sua audiência.</p>
                     <span class="tipo-destaque">Voz e imagem</span>
                 </div>
             </div>
+
         </section>
 
         <!-- PASSO A PASSO -->
@@ -76,26 +85,166 @@
                     <div class="possib-icon"><i class="bi bi-1-circle"></i></div>
                     <h3>Baixe e abra o app</h3>
                     <p>Instale o Popoo Live no seu celular, abra o aplicativo e faça login com sua conta.</p>
+                    <figure class="print-pc">
+                        <img src="../image/tela-inicial.jpeg" alt="Tela inicial do Popoo Live" loading="lazy" decoding="async">
+                        <figcaption>Tela inicial do aplicativo.</figcaption>
+                    </figure>
                 </div>
                 <div class="possibilidade-card">
                     <div class="possib-icon"><i class="bi bi-2-circle"></i></div>
-                    <h3>Acesse a transmissão</h3>
-                    <p>Toque no botão <strong>Ao Vivo</strong> ou <strong>Transmitir</strong>. Você escolherá entre <strong>Voz</strong> (apenas áudio) ou <strong>Vídeo</strong> (com imagem).</p>
+                    <h3>Toque no ícone de câmera</h3>
+                    <p>Na tela inicial, toque no <strong>ícone de câmera</strong> para iniciar a transmissão.</p>
+                    <figure class="print-pc">
+                        <img src="../image/iniciar-live.jpeg" alt="Tela do Popoo Live com o ícone de câmera para iniciar a live" loading="lazy" decoding="async">
+                        <figcaption>Ícone de câmera na tela inicial.</figcaption>
+                    </figure>
                 </div>
                 <div class="possibilidade-card">
                     <div class="possib-icon"><i class="bi bi-3-circle"></i></div>
-                    <h3>Escolha o tipo e layout</h3>
-                    <p>Se escolher <strong>Vídeo</strong>, defina se será <strong>Live de Rosto</strong> (tradicional) e selecione entre as opções de <strong>layouts ou janelas</strong> (quantas pessoas aparecem na tela). Também pode fazer live com <strong>várias pessoas simultâneas</strong>.</p>
-                </div>
-                <div class="possibilidade-card">
-                    <div class="possib-icon"><i class="bi bi-gear"></i></div>
-                    <h3>Configurações avançadas</h3>
-                    <p>No menu dos <strong>3 pontinhos (...)</strong> você ajusta: <strong>qualidade da transmissão</strong>, <strong>palavras proibidas</strong>, se a live é <strong>pública ou privada</strong> e <strong>quem pode mandar mensagem</strong> na rolagem (seguindo, FA Club, aberto pra todos ou fechado pra todos).</p>
+                    <h3>Escolha entre VIVER ou FESTA</h3>
+                    <p>Ao iniciar, aparecem as duas opções: <strong>VIVER</strong> (Live de Rosto, você aparece na câmera) ou <strong>FESTA</strong> (Live de Cadeirinha, apenas voz, sem mostrar o rosto). Aqui também dá para escolher os <strong>layouts ou janelas</strong> e transmitir com <strong>várias pessoas ao mesmo tempo</strong>.</p>
+                    <span class="possib-destaque">VIVER ou FESTA</span>
+                    <div class="carrossel-modos-item">
+                        <div id="modosCarousel" class="carousel slide modos-carousel" data-bs-touch="true">
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="../image/modo viver.jpeg" alt="Tela do Popoo Live no modo VIVER" loading="lazy" decoding="async">
+                                    <p class="modo-legenda">Modo VIVER</p>
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="../image/modo-festa.jpeg" alt="Tela do Popoo Live no modo FESTA" loading="lazy" decoding="async">
+                                    <p class="modo-legenda">Modo FESTA</p>
+                                </div>
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#modosCarousel" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Anterior</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#modosCarousel" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Próximo</span>
+                            </button>
+                        </div>
+                        <p class="arraste-dica"><i class="bi bi-arrow-left-right"></i> Arraste para o lado para ver os dois modos</p>
+                    </div>
                 </div>
                 <div class="possibilidade-card">
                     <div class="possib-icon"><i class="bi bi-4-circle"></i></div>
+                    <h3>Ative a localização</h3>
+                    <p>Ligue a localização para que <strong>pessoas próximas de você</strong> encontrem sua live pelo <strong>painel Explorar</strong> do aplicativo.</p>
+                    <span class="possib-destaque">Mais alcance</span>
+                </div>
+                <div class="possibilidade-card">
+                    <div class="possib-icon"><i class="bi bi-5-circle"></i></div>
+                    <h3>Troque de câmera</h3>
+                    <p>No <strong>ícone de câmera ao lado da localização</strong> você alterna entre a <strong>câmera frontal</strong> e a <strong>traseira</strong>.</p>
+                </div>
+                <div class="possibilidade-card">
+                    <div class="possib-icon"><i class="bi bi-6-circle"></i></div>
+                    <h3>Classifique o conteúdo da live</h3>
+                    <p>Muito importante: marque se a sua transmissão é de <strong>dança</strong>, <strong>canto</strong> ou <strong>conversa</strong>. A classificação certa coloca você na vitrine do público que procura esse tipo de conteúdo.</p>
+                    <span class="possib-destaque">Não pode faltar</span>
+                </div>
+                <div class="possibilidade-card">
+                    <div class="possib-icon"><i class="bi bi-7-circle"></i></div>
+                    <h3>Escreva uma descrição chamativa</h3>
+                    <p>Na <strong>introdução da transmissão ao vivo</strong> é onde você coloca a descrição da live. Uma descrição atrativa faz mais gente entrar. Exemplo: <strong>"Bora dançar e conversar! Presentes liberados 🎁"</strong>.</p>
+                    <span class="possib-destaque">Atrai mais público</span>
+                </div>
+                <div class="possibilidade-card">
+                    <div class="possib-icon"><i class="bi bi-8-circle"></i></div>
                     <h3>Verifique atualizações e inicie</h3>
                     <p>Sempre verifique se há alguma <strong>atualização</strong> disponível antes de começar. Depois, toque em <strong>Iniciar transmissão</strong> e interaja com seus espectadores.</p>
+                </div>
+                <div class="possibilidade-card">
+                    <div class="possib-icon"><i class="bi bi-gear"></i></div>
+                    <h3>Configure nos 3 pontinhos</h3>
+                    <p>No menu dos <strong>3 pontinhos (...)</strong> ficam as principais configurações da live: qualidade, voz, privacidade, filtros, presentes, MOMI, eventos e sala com chave.</p>
+                    <a href="#configuracoes" class="categoria-arrow">Ver todas as configurações <i class="bi bi-arrow-down"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONFIGURAÇÕES DOS 3 PONTINHOS -->
+        <section class="configuracoes" id="configuracoes">
+            <div class="section-heading">
+                <span class="section-tag">Menu de configurações</span>
+                <h2>O que tem nos<br>3 pontinhos</h2>
+            </div>
+            <figure class="print-pc print-config">
+                <img src="../image/menu-3-pontinhos.jpeg" alt="Menu de configurações aberto no Popoo Live" loading="lazy" decoding="async">
+                <figcaption>O menu de configurações aberto.</figcaption>
+            </figure>
+            <div class="config-grid">
+                <div class="config-item">
+                    <div class="config-icone"><i class="bi bi-badge-hd"></i></div>
+                    <div>
+                        <h3>Qualidade da transmissão</h3>
+                        <p>Definição padrão, alta definição ou ultra alta definição. Depende da configuração da sua câmera e da sua internet.</p>
+                    </div>
+                </div>
+                <div class="config-item">
+                    <div class="config-icone"><i class="bi bi-mic"></i></div>
+                    <div>
+                        <h3>Configuração de voz</h3>
+                        <p>Filtro de palavras proibidas e de quem pode mandar mensagem na rolagem da sala ou da festa (seguindo, fã-clube, aberto para todos ou fechado para todos).</p>
+                    </div>
+                </div>
+                <div class="config-item">
+                    <div class="config-icone"><i class="bi bi-lock"></i></div>
+                    <div>
+                        <h3>Privacidade da live</h3>
+                        <p>Escolha se a live é pública ou privada.</p>
+                    </div>
+                </div>
+                <div class="config-item">
+                    <div class="config-icone"><i class="bi bi-brush"></i></div>
+                    <div>
+                        <h3>Vassourinha (filtros)</h3>
+                        <p>A vassourinha abre as opções de filtro da transmissão.</p>
+                    </div>
+                </div>
+                <div class="config-item">
+                    <div class="config-icone"><i class="bi bi-gift"></i></div>
+                    <div>
+                        <h3>Presentes do público</h3>
+                        <p>Permitir que o público alvo envie presentes.</p>
+                    </div>
+                </div>
+                <div class="config-item">
+                    <div class="config-icone"><i class="bi bi-eye-slash"></i></div>
+                    <div>
+                        <h3>Espectadores invisíveis</h3>
+                        <p>Permitir espectadores invisíveis.</p>
+                    </div>
+                </div>
+                <div class="config-item">
+                    <div class="config-icone"><i class="bi bi-robot"></i></div>
+                    <div>
+                        <h3>MOMI no chat</h3>
+                        <p>Permitir que a MOMI fale no chat: inteligência artificial que interage com seu público.</p>
+                    </div>
+                </div>
+                <div class="config-item">
+                    <div class="config-icone"><i class="bi bi-play-circle"></i></div>
+                    <div>
+                        <h3>Assistir ao vivo</h3>
+                        <p>Opções de configuração para assistir ao vivo.</p>
+                    </div>
+                </div>
+                <div class="config-item">
+                    <div class="config-icone"><i class="bi bi-calendar-event"></i></div>
+                    <div>
+                        <h3>Eventos ao vivo</h3>
+                        <p>Criar lembrete ou marcar um evento que aparece para os espectadores clicarem e verem as informações.</p>
+                    </div>
+                </div>
+                <div class="config-item">
+                    <div class="config-icone"><i class="bi bi-key"></i></div>
+                    <div>
+                        <h3>Sala com chave</h3>
+                        <p>Sala privada em que só quem tem a senha pode participar.</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -131,6 +280,62 @@
             </div>
         </section>
 
+        <!-- O QUE NÃO PODE NA LIVE -->
+        <section class="renda">
+            <div class="renda-content">
+                <div class="renda-texto">
+                    <span class="section-tag">Atenção</span>
+                    <h2>O que não pode<br>fazer na live</h2>
+                    <p>Se a sua live é de <strong>chat (conversa)</strong>, evite:</p>
+                    <ul class="beneficios-lista lista-proibidos">
+                        <li><i class="bi bi-x-circle-fill"></i> Ficar em pé durante a transmissão</li>
+                        <li><i class="bi bi-x-circle-fill"></i> Tirar a visão da tela de chat</li>
+                    </ul>
+                    <p class="aviso-proibido"><i class="bi bi-exclamation-triangle-fill"></i> É proibido o consumo de <strong>bebidas e/ou comida</strong> durante a transmissão.</p>
+                    <p>Fique sempre interagindo com o público: acompanhe o chat, responda as mensagens e converse com quem está assistindo.</p>
+                    <p>Se a configuração for <strong>música</strong>, o padrão é o mesmo, porém você pode <strong>cantar</strong>, <strong>tocar músicas ou instrumentos</strong> ou, pelo computador, <strong>fazer beats ao vivo</strong> com <strong>transmissão da tela</strong>.</p>
+                    <p>Se você configurar para <strong>dança</strong>, aí sim você pode <strong>ficar em pé</strong>, <strong>dançar</strong>, <strong>ouvir música</strong>, <strong>cantar</strong> ou fazer outras atividades em movimento.</p>
+                </div>
+                <div class="renda-visual">
+                    <div class="renda-stat">
+                        <span class="stat-valor">🙈</span>
+                        <span class="stat-rotulo">Não saia da tela de chat</span>
+                    </div>
+                    <div class="renda-stat">
+                        <span class="stat-valor">💬</span>
+                        <span class="stat-rotulo">Interaja sempre com o público</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRANSMISSÃO PELO COMPUTADOR -->
+        <section class="renda">
+            <div class="renda-content">
+                <div class="renda-texto">
+                    <span class="section-tag">Também dá pelo PC</span>
+                    <h2>Transmita pelo<br>computador</h2>
+                    <p>Hoje a Popoo também permite fazer transmissão pelo computador. Porém, é necessário ter <strong>autorização prévia da plataforma</strong>.</p>
+                    <p>Entre com a sua conta no computador pelo link <strong>poppo.com/party</strong>. A opção <strong>Transmissão de PC</strong> (no topo da página) <strong>só aparece depois que a plataforma autorizar</strong> sua conta:</p>
+                    <a href="https://www.poppo.com/party" class="btn-instrutor" target="_blank" rel="noopener noreferrer">www.poppo.com/party <i class="bi bi-box-arrow-up-right"></i></a>
+                    <figure class="print-pc">
+                        <img src="../image/transmissao-pc.png" alt="Site do Poppo Live com a opção Transmissão de PC no topo da página" loading="lazy">
+                        <figcaption>No topo do site aparece a opção <strong>Transmissão de PC</strong>.</figcaption>
+                    </figure>
+                </div>
+                <div class="renda-visual">
+                    <div class="renda-stat">
+                        <span class="stat-valor">💻</span>
+                        <span class="stat-rotulo">Transmita pelo computador</span>
+                    </div>
+                    <div class="renda-stat">
+                        <span class="stat-valor">🔐</span>
+                        <span class="stat-rotulo">Precisa de autorização prévia</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- CTA -->
         <section class="cta-final">
             <div class="cta-box">
@@ -149,33 +354,6 @@
 </div>
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const sidebar = document.getElementById("sidebar");
-        const menuToggle = document.getElementById("menuToggle");
-        const sidebarOverlay = document.getElementById("sidebarOverlay");
-
-        if (!sidebar || !menuToggle || !sidebarOverlay) return;
-
-        menuToggle.addEventListener("click", () => {
-            sidebar.classList.toggle("show");
-            sidebarOverlay.classList.toggle("show");
-        });
-
-        sidebarOverlay.addEventListener("click", () => {
-            sidebar.classList.remove("show");
-            sidebarOverlay.classList.remove("show");
-        });
-
-        document.querySelectorAll(".sidebar .nav-link").forEach(link => {
-            link.addEventListener("click", () => {
-                if (window.innerWidth <= 900) {
-                    sidebar.classList.remove("show");
-                    sidebarOverlay.classList.remove("show");
-                }
-            });
-        });
-    });
-</script>
+<script src="../global/js/global.js"></script>
 </body>
 </html>

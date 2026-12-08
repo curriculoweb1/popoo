@@ -32,6 +32,36 @@ body {
     margin: 0;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--cor-primaria-clara);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+::selection {
+    background: var(--cor-primaria);
+    color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
 .app-container {
     display: flex;
     min-height: 100vh;
@@ -154,7 +184,10 @@ body {
     border: none;
     background: none;
     font-size: 26px;
-    color: var(--texto);
+    color: var(--cor-texto);
+    cursor: pointer;
+    padding: 6px;
+    line-height: 1;
 }
 
 /* =================================
@@ -462,6 +495,29 @@ body {
     width: 20px;
 }
 
+.lista-proibidos li i {
+    color: #ff5252;
+}
+
+.aviso-proibido {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: rgba(255, 82, 82, 0.1);
+    border: 1px solid rgba(255, 82, 82, 0.3);
+    color: #ffb3b3;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.aviso-proibido i {
+    color: #ff5252;
+    font-size: 18px;
+    margin-top: 2px;
+}
+
 .renda-visual {
     display: flex;
     flex-direction: column;
@@ -513,6 +569,33 @@ body {
     color: var(--cor-texto-suave);
     margin-top: 8px;
     font-weight: 600;
+}
+
+.print-pc {
+    margin: 28px 0 0;
+}
+
+.print-pc img {
+    display: block;
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid var(--cor-borda);
+    box-shadow: var(--sombra);
+}
+
+.print-pc figcaption {
+    font-size: 13px;
+    color: var(--cor-texto-suave);
+    margin-top: 10px;
+}
+
+.print-config {
+    max-width: 300px;
+    margin: 0 auto 48px;
+}
+
+.print-config figcaption {
+    text-align: center;
 }
 
 /* =================================
@@ -1035,6 +1118,75 @@ body {
 /* =================================
    TIPOS DE LIVE
 ================================= */
+/* =================================
+   CONFIGURAÇÕES DOS 3 PONTINHOS
+================================ */
+.configuracoes {
+    padding: 80px 20px;
+    background: var(--cor-fundo);
+}
+
+.config-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.config-item {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 16px;
+    padding: 24px 22px;
+    transition: 0.3s;
+}
+
+.config-item:hover {
+    border-color: var(--cor-primaria);
+    transform: translateY(-3px);
+}
+
+.config-icone {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(124, 77, 255, 0.15);
+    border: 1px solid rgba(124, 77, 255, 0.3);
+    color: var(--cor-primaria-clara);
+    font-size: 20px;
+}
+
+.config-item h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: var(--cor-texto);
+}
+
+.config-item p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--cor-texto-suave);
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .configuracoes {
+        padding: 60px 16px;
+    }
+
+    .config-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 .tipos-live {
     padding: 80px 20px;
     background: var(--cor-fundo-secao);
@@ -1102,6 +1254,65 @@ body {
     padding: 6px 14px;
     border-radius: 8px;
     border: 1px solid rgba(0, 210, 255, 0.2);
+}
+
+/* CARROSSEL DOS MODOS (dentro do card) */
+.carrossel-modos-item {
+    padding-top: 22px;
+}
+
+.modos-carousel {
+    max-width: 100%;
+    margin: 0 auto;
+    background: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.modos-carousel .carousel-inner {
+    padding: 12px 38px 10px;
+}
+
+.modos-carousel img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.modo-legenda {
+    text-align: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--cor-primaria-clara);
+    margin: 10px 0 0;
+}
+
+.modos-carousel .carousel-control-prev,
+.modos-carousel .carousel-control-next {
+    width: 10%;
+}
+
+.arraste-dica {
+    text-align: center;
+    color: var(--cor-texto-suave);
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.arraste-dica i {
+    color: var(--cor-primaria-clara);
+}
+
+@media (max-width: 600px) {
+    .modos-carousel .carousel-inner {
+        padding: 10px 32px 8px;
+    }
+
+    .modos-carousel img {
+        height: 260px;
+    }
 }
 
 /* =================================

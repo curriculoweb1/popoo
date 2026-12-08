@@ -22,13 +22,20 @@ body {
     background:
         radial-gradient(circle at top, #25203c 0%, #0b0b14 55%);
     color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
     padding: 20px;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 6px;
 }
 
 /* SIDEBAR */
