@@ -23,12 +23,6 @@ body {
         radial-gradient(circle at top, #25203c 0%, #0b0b14 55%);
     color: var(--text);
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    padding: 20px;
 }
 
 a:focus-visible,
@@ -116,10 +110,13 @@ button:focus-visible {
 
 .app-container {
     display: flex;
+    width: 100%;
     min-height: 100vh;
 }
 
 .main-content {
+    flex: 1;
+    min-width: 0;
     margin-left: var(--sidebar-width);
     min-height: 100vh;
     padding: 0 40px;
@@ -128,14 +125,14 @@ button:focus-visible {
 /* TOPBAR */
 
 .topbar {
-    height: 75px;
-    min-height: 75px;
-    padding: 0 30px;
+    height: 85px;
+    min-height: 85px;
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid rgba(255,255,255,.06);
-    background: rgba(15,15,28,.65);
+    background: rgba(13,14,20,.94);
 }
 
 .menu-toggle {
@@ -186,7 +183,8 @@ button:focus-visible {
 
 .game-container {
     width: 100%;
-    max-width: 460px;
+    max-width: 1000px;
+    margin: 0 auto;
 }
 
 /* CABEÇALHO */
@@ -565,6 +563,9 @@ button:focus-visible {
 }
 .stats-title { color: var(--gold); font-size: 16px; font-weight: 900; margin-bottom: 16px; text-align: center; }
 .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+@media (min-width: 901px) {
+    .stats-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
+}
 .stat-item { background: var(--surface-light); border-radius: 10px; padding: 12px; min-width: 0; }
 .stat-label { display:block; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.7px; margin-bottom:6px; }
 .stat-value { display:block; color:#fff; font-size:17px; font-weight:900; overflow-wrap:anywhere; }
@@ -787,10 +788,8 @@ button:focus-visible {
 }
 
 @media (max-width: 480px) {
-    body {
-        padding: 15px;
-        align-items: flex-start;
-        padding-top: 35px;
+    .main-content {
+        padding: 0 15px;
     }
 
     .logo {
