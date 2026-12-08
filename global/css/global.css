@@ -164,6 +164,22 @@
         margin-left: -15px;
         margin-right: -15px;
     }
+
+    /* Celular: largura total do body, sem depender do padding da página */
+    body .topbar,
+    body .topo-simples {
+        margin-left: calc(50% - 50vw);
+        margin-right: calc(50% - 50vw);
+    }
+
+    body .topbar {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    body {
+        overflow-x: clip;
+    }
 }
 
 [id] {
