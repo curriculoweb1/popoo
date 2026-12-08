@@ -1184,6 +1184,30 @@ button:focus-visible {
 
     .config-grid {
         grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .config-item {
+        padding: 22px 18px;
+        gap: 14px;
+    }
+
+    .config-icone {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .config-item h3 {
+        font-size: 15px;
+    }
+
+    .config-item p {
+        font-size: 13.5px;
+    }
+
+    .print-config {
+        margin-bottom: 36px;
     }
 }
 
