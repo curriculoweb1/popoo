@@ -277,19 +277,42 @@ button:focus-visible {
 .gift-area {
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 18px;
     margin: 25px 0;
 }
 
 .gift-button {
-    width: 48px;
-    height: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 104px;
+    padding: 12px 14px;
     border: 1px solid rgba(255, 200, 61, .5);
     border-radius: 12px;
     background: #282338;
-    font-size: 23px;
+    color: var(--text);
     cursor: pointer;
     transition: .3s;
+}
+
+.gift-emoji {
+    font-size: 24px;
+    line-height: 1;
+}
+
+.gift-option-name {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+.gift-option-value {
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--gold);
 }
 
 .gift-button:hover,
@@ -297,14 +320,7 @@ button:focus-visible {
     background: #493817;
     border-color: var(--gold);
     box-shadow: 0 0 20px rgba(255, 200, 61, .25);
-    transform: scale(1.08);
-}
-
-.gift-name {
-    color: var(--gold);
-    font-size: 13px;
-    font-weight: bold;
-    margin-top: 10px;
+    transform: scale(1.05);
 }
 
 /* MULTIPLICADORES */

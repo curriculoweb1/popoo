@@ -13,7 +13,7 @@ const CONFIG = {
     premiosRarosPorMultiplicador: {
         1: {
             quantidadeMinima: 1,
-            quantidadeMaxima: 150,
+            quantidadeMaxima: 10,
             valores: [
                 1000, 2000, 5000, 8000, 1000, 2000, 5000, 8000, 1000, 1000, 2000, 5000, 8000,
                 1000, 2000, 5000, 8000, 2000, 5000, 8000, 10000,
@@ -23,7 +23,7 @@ const CONFIG = {
         },
         10: {
             quantidadeMinima: 1,
-            quantidadeMaxima: 150,
+            quantidadeMaxima: 10,
             valores: [
                 5000, 5500, 6000, 6500, 7000, 7500, 8000, 10000, 12000, 15000, 17000, 18000,
                 22000, 25000, 5000, 5500, 6000, 6500, 7000, 7500, 8000, 10000, 12000, 15000,
@@ -38,7 +38,7 @@ const CONFIG = {
         },
         50: {
             quantidadeMinima: 1,
-            quantidadeMaxima: 150,
+            quantidadeMaxima: 10,
             valores: [
                 15000, 17000, 18000, 22000, 25000, 12000, 15000, 17000, 18000, 22000, 25000,
                 5000, 5500, 6000, 6500, 7000, 7500, 8000, 10000, 12000, 15000, 17000, 18000,
@@ -52,7 +52,7 @@ const CONFIG = {
         },
         100: {
             quantidadeMinima: 1,
-            quantidadeMaxima: 150,
+            quantidadeMaxima: 10,
             valores: [
                 15000, 17000, 18000, 22000, 25000, 12000, 15000, 17000, 18000, 22000, 25000,
                 5000, 5500, 6000, 6500, 7000, 7500, 8000, 10000, 12000, 15000, 17000, 18000,
@@ -70,5 +70,5 @@ const CONFIG = {
     },
     pesoPerda: 6500,
     pesoTotalGanhos: 6000,
-    tamanhoFila: 5000
+    tamanhoFila: 1000
 };

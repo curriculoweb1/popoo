@@ -58,7 +58,7 @@ const CONFIG = {
     premiosRarosPorMultiplicador: {
         1: {
             quantidadeMinima: 1,
-            quantidadeMaxima: 150,
+            quantidadeMaxima: 10,
             valores: [
                 1000, 2000, 5000, 8000,1000, 2000, 5000, 8000, 1000, 1000, 2000, 5000, 8000,1000, 2000, 5000, 8000,2000, 5000, 8000,10000,
                 15000, 20000, 25000, 50000,
@@ -68,7 +68,7 @@ const CONFIG = {
 
         10: {
             quantidadeMinima: 1,
-            quantidadeMaxima: 150,
+            quantidadeMaxima: 10,
             valores: [
                 5000,5500,6000,6500,7000,7500,8000,10000,12000,15000,17000,18000,22000,25000,5000,5500,6000,6500,7000,7500,8000,10000,12000,15000,17000,18000,22000,25000,5000,5500,6000,6500,7000,7500,8000,10000,12000,15000,17000,18000,22000,25000,12000,15000,17000,18000,22000,25000,12000,15000,17000,18000,22000,25000,12000,15000,17000,18000,22000,25000,5000,5500,6000,6500,7000,7500,8000,10000,12000,15000,17000,18000,22000,25000,27000,30000,32000,35000,38000,40000,50000,100000, 150000, 200000, 300000
             ]
@@ -76,7 +76,7 @@ const CONFIG = {
 
         50: {
             quantidadeMinima: 1,
-            quantidadeMaxima: 150,
+            quantidadeMaxima: 10,
             valores: [
                 15000,17000,18000,22000,25000,12000,15000,17000,18000,22000,25000,5000,5500,6000,6500,7000,7500,8000,10000,12000,15000,17000,18000,22000,25000,27000,30000,32000,35000,38000,40000,50000,100000, 150000, 200000,15000,17000,18000,22000,25000,12000,15000,17000,18000,22000,25000,5000,5500,6000,6500,7000,7500,8000,10000,12000,15000,17000,18000,22000,25000,27000,30000,32000,35000,38000,40000,50000,100000, 150000, 200000,100000, 150000, 200000, 22000,25000,27000,30000,32000,35000,38000,40000,50000,100000, 150000, 200000, 300000, 500000
             ]
@@ -84,7 +84,7 @@ const CONFIG = {
 
         100: {
             quantidadeMinima: 1,
-            quantidadeMaxima: 150,
+            quantidadeMaxima: 10,
             valores: [
                15000,17000,18000,22000,25000,12000,15000,17000,18000,22000,25000,5000,5500,6000,6500,7000,7500,8000,10000,12000,15000,17000,18000,22000,25000,27000,30000,32000,35000,38000,40000,50000,100000, 150000, 200000,15000,17000,18000,22000,25000,12000,15000,17000,18000,22000,25000,5000,5500,6000,6500,7000,7500,8000,10000,12000,15000,17000,18000,22000,25000,27000,30000,32000,35000,38000,40000,50000,100000, 150000, 200000, 15000,17000,18000,22000,25000,12000,15000,17000,18000,22000,25000,5000,5500,6000,6500,7000,7500,8000,10000,12000,15000,17000,18000,22000,25000,27000,30000,32000,35000,38000,40000,50000,100000, 150000, 200000,100000, 200000, 300000, 500000,
                 750000, 800000, 1000000, 1500000
@@ -220,8 +220,35 @@ const resultElement =
 const sendButton =
     document.getElementById("sendButton");
 
-const giftButton =
-    document.getElementById("giftButton");
+const giftButtons =
+    document.querySelectorAll(".gift-button");
+
+// premios (opcional): prêmios possíveis da sessão, multiplicados por x1/x10/x50/x100.
+// Sem premios, usa a tabela global proporcional ao custo do presente.
+const PRESENTES = [
+    { id: "passe-pop", nome: "PASSE POP", emoji: "🎁", custo: 100 },
+    { id: "coroa", nome: "COROA", emoji: "👑", custo: 100 },
+    { id: "oi-po", nome: "OI PO", emoji: "🦛", custo: 120 },
+    { id: "urso", nome: "URSO", emoji: "🐻", custo: 250 },
+    { id: "diamante", nome: "DIAMANTE", emoji: "💎", custo: 600 },
+    { id: "cisne", nome: "CISNE", emoji: "🦢", custo: 1200 },
+    { id: "uva", nome: "UVA", emoji: "🍇", custo: 2400 },
+    { id: "cereja", nome: "CEREJA", emoji: "🍒", custo: 2400 },
+    { id: "rosa", nome: "ROSA", emoji: "🌹", custo: 100, premios: [450, 850] },
+    { id: "beijo", nome: "BEIJO", emoji: "💋", custo: 100, premios: [450, 850] },
+    { id: "aplausos", nome: "APLAUSOS", emoji: "👏", custo: 200 },
+    { id: "pirulito", nome: "PIRULITO", emoji: "🍭", custo: 250, premios: [1000, 2000] },
+    { id: "estrela", nome: "ESTRELA DA SORTE", emoji: "⭐", custo: 500 },
+    { id: "lanca-bolhas", nome: "LANÇA BOLHAS", emoji: "🫧", custo: 2000 },
+    { id: "sapatos-cristal", nome: "SAPATOS DE CRISTAL", emoji: "👠", custo: 2000 },
+    { id: "cristal", nome: "CRISTAL", emoji: "🔮", custo: 2000 }
+];
+
+let presenteId = "passe-pop";
+
+function obterPresente() {
+    return PRESENTES.find(p => p.id === presenteId) || PRESENTES[0];
+}
 
 
 // =====================================
@@ -298,7 +325,7 @@ function atualizarInterface() {
         formatarPontos(saldo);
 
     const custo =
-        CONFIG.custoPresente * multiplicador;
+        obterPresente().custo * multiplicador;
 
     costElement.textContent =
         formatarPontos(custo) + " pontos";
@@ -317,18 +344,27 @@ function atualizarInterface() {
 // SELEÇÃO DO PRESENTE
 // =====================================
 
-giftButton.addEventListener("click", () => {
+giftButtons.forEach(botao => {
 
-    if (sorteando) return;
+    botao.addEventListener("click", () => {
 
-    presenteSelecionado = !presenteSelecionado;
+        if (sorteando) return;
 
-    giftButton.classList.toggle(
-        "selected",
-        presenteSelecionado
-    );
+        presenteId = botao.dataset.gift;
 
-    atualizarInterface();
+        presenteSelecionado = true;
+
+        garantirFila(multiplicador, obterPresente());
+
+        giftButtons.forEach(item => {
+            const ativo = item === botao;
+            item.classList.toggle("selected", ativo);
+            item.setAttribute("aria-pressed", String(ativo));
+        });
+
+        atualizarInterface();
+
+    });
 
 });
 
@@ -356,7 +392,7 @@ document.querySelectorAll(".multiplier")
             );
 
             // Gera a lista desta opção apenas na primeira seleção.
-            garantirFila(multiplicador);
+            garantirFila(multiplicador, obterPresente());
 
             atualizarInterface();
 
@@ -492,19 +528,23 @@ function sortearPremio(multiplicadorSelecionado, somenteGanho = false) {
 // A lista é criada ao selecionar a opção e continua do índice salvo
 // enquanto a página permanecer aberta.
 
-const TAMANHO_FILA = 5000;
-const FILAS_SORTEIO = {
-    1: null,
-    10: null,
-    50: null,
-    100: null
-};
+const TAMANHO_FILA = 1000;
+const FILAS_SORTEIO = {};
 
-function gerarResultados(modo, quantidade = TAMANHO_FILA) {
+// Cada presente tem a própria fila em cada multiplicador.
+function chaveFila(modo, presente) {
+    return `${presente.id}:${modo}`;
+}
+
+function gerarResultados(modo, presente, quantidade = TAMANHO_FILA) {
     // TODOS os multiplicadores usam uma quantidade definida de perdas.
     // A proporção é configurada no início do arquivo em
     // CONFIG.perdasPorMultiplicador.
     const taxaPerda = CONFIG.perdasPorMultiplicador[modo];
+    const premiosProprios = Array.isArray(presente?.premios) && presente.premios.length
+        ? presente.premios
+        : null;
+    const fatorPresente = presente.custo / PRESENTES[0].custo;
 
     if (!Number.isFinite(taxaPerda) || taxaPerda < 0 || taxaPerda > 1) {
         throw new Error(`Taxa de perda inválida para ${modo}x. Use um valor entre 0 e 1.`);
@@ -520,8 +560,9 @@ function gerarResultados(modo, quantidade = TAMANHO_FILA) {
     }
 
     for (let i = 0; i < quantidadeGanhos; i++) {
-        resultados[quantidadePerdas + i] =
-            sortearPremio(modo, true) * modo;
+        resultados[quantidadePerdas + i] = premiosProprios
+            ? premiosProprios[Math.floor(numeroAleatorio(premiosProprios.length))] * modo
+            : Math.round(sortearPremio(modo, true) * modo * fatorPresente);
     }
 
     // Insere uma quantidade sorteada de prêmios raros na lista inteira
@@ -563,7 +604,8 @@ function gerarResultados(modo, quantidade = TAMANHO_FILA) {
                 Math.floor(numeroAleatorio(valoresRaros.length))
             ];
             const indiceAlvo = indicesVitorias[k];
-            resultados[indiceAlvo] = premioRaro;
+            // Raros proporcionais ao valor do presente escolhido.
+            resultados[indiceAlvo] = Math.round(premioRaro * fatorPresente);
         }
     }
 
@@ -576,32 +618,35 @@ function gerarResultados(modo, quantidade = TAMANHO_FILA) {
     return resultados;
 }
 
-function gerarFila(modo) {
-    FILAS_SORTEIO[modo] = {
-        resultados: gerarResultados(modo),
+function gerarFila(modo, presente) {
+    const chave = chaveFila(modo, presente);
+    FILAS_SORTEIO[chave] = {
+        resultados: gerarResultados(modo, presente),
         indice: 0,
         proxima: null,
         preparando: false
     };
-    return FILAS_SORTEIO[modo];
+    return FILAS_SORTEIO[chave];
 }
 
-function garantirFila(modo) {
-    if (!FILAS_SORTEIO[modo]) {
-        gerarFila(modo);
+function garantirFila(modo, presente) {
+    const chave = chaveFila(modo, presente);
+    if (!FILAS_SORTEIO[chave]) {
+        gerarFila(modo, presente);
     }
-    return FILAS_SORTEIO[modo];
+    return FILAS_SORTEIO[chave];
 }
 
 // Prepara a próxima lista antes de a atual acabar, fora do clique.
-function prepararProximaFila(modo, fila) {
+function prepararProximaFila(modo, fila, presente) {
     if (fila.preparando || fila.proxima) return;
     fila.preparando = true;
+    const chave = chaveFila(modo, presente);
 
     const executar = () => {
-        if (FILAS_SORTEIO[modo] !== fila) return;
+        if (FILAS_SORTEIO[chave] !== fila) return;
         try {
-            fila.proxima = gerarResultados(modo);
+            fila.proxima = gerarResultados(modo, presente);
         } catch (erro) {
             console.error("Erro ao preparar próxima fila:", erro);
         } finally {
@@ -616,35 +661,36 @@ function prepararProximaFila(modo, fila) {
     }
 }
 
-function obterPremio(modo) {
-    let fila = garantirFila(modo);
+function obterPremio(modo, presente) {
+    const chave = chaveFila(modo, presente);
+    let fila = garantirFila(modo, presente);
 
     // A fila seguinte já fica pronta antes do último resultado.
     if (fila.indice >= 800 && !fila.proxima && !fila.preparando) {
-        prepararProximaFila(modo, fila);
+        prepararProximaFila(modo, fila, presente);
     }
 
     // Proteção caso a pessoa consuma a lista antes do pré-processamento.
     if (fila.indice >= fila.resultados.length) {
         if (fila.proxima) {
-            FILAS_SORTEIO[modo] = {
+            FILAS_SORTEIO[chave] = {
                 resultados: fila.proxima,
                 indice: 0,
                 proxima: null,
                 preparando: false
             };
-            fila = FILAS_SORTEIO[modo];
+            fila = FILAS_SORTEIO[chave];
         } else {
             // O caso é raro; a lista é criada imediatamente para não
             // devolver um resultado indefinido.
-            fila = gerarFila(modo);
+            fila = gerarFila(modo, presente);
         }
     }
 
     const resultado = fila.resultados[fila.indice++];
 
     if (fila.indice >= fila.resultados.length && fila.proxima) {
-        FILAS_SORTEIO[modo] = {
+        FILAS_SORTEIO[chave] = {
             resultados: fila.proxima,
             indice: 0,
             proxima: null,
@@ -705,7 +751,9 @@ function mostrarResultado(valor) {
     mensagem.textContent =
         "💰 Você ganhou " +
         formatarPontos(valor) +
-        " pontos!";
+        " pontos com " +
+        obterPresente().nome +
+        "!";
 
     resultElement.appendChild(mensagem);
 
@@ -760,7 +808,7 @@ function enviarPresente() {
     }
 
     const custo =
-        CONFIG.custoPresente * multiplicador;
+        obterPresente().custo * multiplicador;
 
     if (saldo < custo) {
 
@@ -787,13 +835,13 @@ function enviarPresente() {
 
         resultElement.innerHTML = "";
 
-        giftButton.classList.add("opening");
+        document.querySelector(".gift-button.selected")?.classList.add("opening");
 
         // O resultado já está pré-sorteado na fila deste multiplicador.
         // Não há espera, temporizador ou cálculo de sorteio neste clique.
         sendButton.textContent = "PROCESSANDO...";
 
-        const premioFinal = obterPremio(multiplicador);
+        const premioFinal = obterPremio(multiplicador, obterPresente());
 
         if (!Number.isSafeInteger(premioFinal)) {
             throw new Error("Valor do prêmio inválido.");
@@ -819,7 +867,7 @@ function enviarPresente() {
 
     } finally {
 
-        giftButton.classList.remove("opening");
+        document.querySelector(".gift-button.selected")?.classList.remove("opening");
 
         sendButton.textContent = "ENVIAR PRESENTE";
 
@@ -962,7 +1010,7 @@ sendButton.addEventListener("click", () => {
 // =====================================
 
 // A fila do 1x fica pronta antes da primeira jogada.
-garantirFila(multiplicador);
+garantirFila(multiplicador, obterPresente());
 atualizarInterface();
 
 
