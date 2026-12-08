@@ -28,7 +28,7 @@
     height: auto;
     min-height: 300px;
     max-height: 420px;
-    overflow: visible;
+    overflow: hidden;
     border-radius: 15px;
     display: flex;
     align-items: center;
@@ -98,21 +98,28 @@
     .achievement-slide {
         grid-template-columns: 1fr;
         gap: 15px;
-        padding: 20px 35px 65px;
+        padding: 20px 20px 65px;
     }
 
     .achievement-image {
         height: auto;
-        min-height: 220px;
+        min-height: 0;
+        max-height: none;
     }
 
     .achievement-image img {
+        width: 100%;
+        height: auto;
         max-height: none;
     }
 
     .achievement-description {
         padding: 10px 5px;
         text-align: center;
+    }
+
+    .achievement-description h3 {
+        font-size: 18px;
     }
 
 }

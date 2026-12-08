@@ -1296,6 +1296,7 @@ button:focus-visible {
 
 .modos-carousel .carousel-inner {
     padding: 12px 38px 10px;
+    touch-action: pan-y;
 }
 
 .modos-carousel img {
@@ -1330,12 +1331,31 @@ button:focus-visible {
 }
 
 @media (max-width: 600px) {
+    .modos-carousel {
+        border-radius: 12px;
+    }
+
     .modos-carousel .carousel-inner {
-        padding: 10px 32px 8px;
+        padding: 10px 14px 8px;
     }
 
     .modos-carousel img {
-        height: 260px;
+        height: auto;
+    }
+
+    .modos-carousel .carousel-control-prev,
+    .modos-carousel .carousel-control-next {
+        display: none;
+    }
+
+    .modo-legenda {
+        font-size: 12px;
+        margin-top: 8px;
+    }
+
+    .arraste-dica {
+        font-size: 11px;
+        padding: 0 8px;
     }
 }
 
