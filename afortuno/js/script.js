@@ -30,6 +30,9 @@ const CONFIG = {
 
     custoPresente: 100,
 
+    // Ao trocar pontos por moedas rosas, o jogador recebe esta fração do valor.
+    taxaTroca: 0.7,
+
     // Controle temporário: tudo reinicia ao atualizar a página.
     retornoAlvo: 0.85,       // Meta estatística de retorno de 85%
     ajusteMaximo: 0.20,     // Limite de ajuste dos pesos dos prêmios
@@ -223,6 +226,15 @@ const sendButton =
 const giftButtons =
     document.querySelectorAll(".gift-button");
 
+const trocarButton =
+    document.getElementById("trocarButton");
+
+const valorTrocaInput =
+    document.getElementById("valorTroca");
+
+const trocaMsgElement =
+    document.getElementById("trocaMsg");
+
 // premios (opcional): prêmios possíveis da sessão, multiplicados por x1/x10/x50/x100.
 // Sem premios, usa a tabela global proporcional ao custo do presente.
 const PRESENTES = [
@@ -258,6 +270,10 @@ let saldo = CONFIG.saldoInicial;
 let multiplicador = 1;
 let sorteando = false;
 let presenteSelecionado = true;
+// Moedas rosas: total acumulado das trocas manuais feitas pelo jogador.
+let pontosSaque = 0;
+// Parte das trocas que vai para o apresentador.
+let trocasApresentador = 0;
 
 // Estatísticas reiniciadas sempre que a página é atualizada.
 const BALANCEAMENTO = {
@@ -300,12 +316,17 @@ function atualizarEstatisticas() {
     document.getElementById("statVitorias").textContent = formatarPontos(b.vitorias);
     document.getElementById("statDerrotas").textContent = formatarPontos(b.derrotas);
     document.getElementById("statInvestido").textContent = formatarPontos(b.totalInvestido);
+    // Apresentador: 3% dos pontos enviados + 70% de cada troca.
+    document.getElementById("statApresentador").textContent = formatarPontos(Math.floor(b.totalInvestido * 0.03) + trocasApresentador);
     document.getElementById("statPremiado").textContent = formatarPontos(b.totalPremiado);
     document.getElementById("statRtp").textContent = rtp.toFixed(1).replace(".", ",") + "%";
     const liquidoEl = document.getElementById("statLiquido");
     liquidoEl.textContent = (liquido > 0 ? "+" : "") + formatarPontos(liquido);
     liquidoEl.className = "stat-value " + (liquido > 0 ? "green" : liquido < 0 ? "red" : "");
     document.getElementById("statMaiorPremio").textContent = formatarPontos(b.maiorPremio);
+    // Pontos de saque: todo lucro já convertido em moedas rosas.
+    document.getElementById("statSaque").textContent = formatarPontos(pontosSaque);
+    document.getElementById("rosas").textContent = formatarPontos(pontosSaque);
     document.getElementById("statSequencia").textContent = b.sequenciaAtual ? `${b.sequenciaAtual} ${b.tipoSequencia}` : "—";
 
     const corpo = document.getElementById("statsPorMultiplicador");
@@ -365,6 +386,58 @@ giftButtons.forEach(botao => {
         atualizarInterface();
 
     });
+
+});
+
+
+// =====================================
+// TROCA MANUAL POR MOEDAS ROSAS
+// =====================================
+
+function trocarPorRosas() {
+
+    if (sorteando) return;
+
+    const valor = Math.floor(Number(valorTrocaInput.value));
+
+    if (!Number.isFinite(valor) || valor <= 0) {
+
+        trocaMsgElement.textContent = "Digite um valor válido para trocar.";
+
+        return;
+
+    }
+
+    if (valor > saldo) {
+
+        trocaMsgElement.textContent = "Você não tem esse saldo para trocar.";
+
+        return;
+
+    }
+
+    saldo -= valor;
+
+    const recebido = Math.floor(valor * CONFIG.taxaTroca);
+
+    pontosSaque += recebido;
+
+    trocasApresentador += recebido;
+
+    trocaMsgElement.textContent =
+        `Trocou ${formatarPontos(valor)} pontos: você recebeu ${formatarPontos(recebido)} moedas rosas e o apresentador recebeu ${formatarPontos(recebido)}.`;
+
+    valorTrocaInput.value = "";
+
+    atualizarInterface();
+
+}
+
+trocarButton.addEventListener("click", trocarPorRosas);
+
+valorTrocaInput.addEventListener("keydown", (event) => {
+
+    if (event.key === "Enter") trocarPorRosas();
 
 });
 

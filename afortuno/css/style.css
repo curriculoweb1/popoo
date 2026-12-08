@@ -274,6 +274,78 @@ button:focus-visible {
 
 /* PRESENTE */
 
+.rosas {
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--muted);
+}
+
+.rosas strong {
+    color: #ff8ac2;
+}
+
+.troca {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.troca-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.troca-linha {
+    display: flex;
+    gap: 8px;
+}
+
+.troca-linha input {
+    flex: 1;
+    min-width: 0;
+    background: var(--surface-light);
+    border: 1px solid rgba(255, 200, 61, 0.25);
+    border-radius: 10px;
+    color: var(--text);
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.troca-linha button {
+    background: var(--gold);
+    color: #1a1400;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-weight: 900;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.troca-linha button:hover {
+    background: var(--gold-dark);
+}
+
+.troca-nota {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.troca-msg {
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--green);
+    min-height: 14px;
+}
+
 .gift-area {
     display: flex;
     justify-content: center;
@@ -506,6 +578,88 @@ button:focus-visible {
 .stats-table td { color:#fff; }
 .stats-table td:first-child, .stats-table th:first-child { text-align:left; }
 .stats-note { color:#77778d; font-size:10px; text-align:center; margin-top:12px; }
+
+/* AULAS DE ANÁLISE DE DADOS */
+.aula-card {
+    margin-top: 22px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 18px;
+}
+.aula-title {
+    color: var(--gold);
+    font-size: 16px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    text-align: center;
+}
+.aula-intro {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+    margin-bottom: 18px;
+}
+.aula-item {
+    background: var(--surface-light);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color .25s;
+}
+.aula-item[open] {
+    border-color: rgba(255, 200, 61, .35);
+}
+.aula-item summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    list-style: none;
+    padding: 14px 16px;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 800;
+    user-select: none;
+}
+.aula-item summary::-webkit-details-marker { display: none; }
+.aula-item summary::after {
+    content: '▾';
+    margin-left: auto;
+    color: var(--muted);
+    transition: transform .25s;
+}
+.aula-item[open] summary::after {
+    transform: rotate(180deg);
+}
+.aula-corpo {
+    padding: 0 16px 16px;
+    color: #c9c9da;
+    font-size: 12px;
+    line-height: 1.8;
+}
+.aula-corpo p { margin-bottom: 10px; }
+.aula-corpo ul { margin: 8px 0 10px 18px; }
+.aula-corpo li { margin-bottom: 6px; }
+.aula-corpo strong { color: #fff; }
+.aula-exemplo {
+    background: rgba(255, 200, 61, .08);
+    border-left: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 10px 0;
+    color: #e8e2cf;
+}
+.aula-missao {
+    background: rgba(53, 212, 131, .08);
+    border-left: 3px solid var(--green);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 10px 0 0;
+    color: #d9f5e6;
+}
 
 /* EXPLICAÇÃO DO JOGO */
 

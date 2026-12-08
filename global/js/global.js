@@ -1,5 +1,77 @@
-// Menu lateral compartilhado por todas as páginas com sidebar.
+// Comportamentos compartilhados: barra de leitura, animações e menu lateral.
+
 document.addEventListener("DOMContentLoaded", () => {
+    iniciarBarraProgresso();
+    iniciarRevelacao();
+    iniciarContadores();
+    iniciarBtnTopo();
+    iniciarMenu();
+});
+
+function iniciarBarraProgresso() {
+    const barra = document.createElement("div");
+    barra.className = "barra-progresso";
+    barra.setAttribute("aria-hidden", "true");
+
+    const preenchimento = document.createElement("span");
+    barra.appendChild(preenchimento);
+    document.body.prepend(barra);
+
+    const atualizar = () => {
+        const altura = document.documentElement.scrollHeight - window.innerHeight;
+        const progresso = altura > 0 ? (window.scrollY / altura) * 100 : 0;
+        preenchimento.style.width = `${Math.min(100, Math.max(0, progresso))}%`;
+    };
+
+    window.addEventListener("scroll", atualizar, { passive: true });
+    window.addEventListener("resize", atualizar);
+    atualizar();
+}
+
+function iniciarRevelacao() {
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const seletor = [
+        ".section-heading",
+        ".hero-content",
+        ".possibilidade-card",
+        ".ajuda-card",
+        ".categoria-card",
+        ".tipo-card",
+        ".config-item",
+        ".renda-texto",
+        ".renda-visual",
+        ".instrutor-texto",
+        ".instrutor-destaque",
+        ".learning-card",
+        ".access-card",
+        ".welcome-content",
+        ".welcome-illustration",
+        ".cta-box"
+    ].join(", ");
+
+    const elementos = document.querySelectorAll(seletor);
+
+    const observador = new IntersectionObserver((entradas) => {
+        entradas.forEach(entrada => {
+            if (!entrada.isIntersecting) return;
+            entrada.target.classList.add("revelado");
+            observador.unobserve(entrada.target);
+        });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+    elementos.forEach((elemento, indice) => {
+        elemento.classList.add("revelar");
+        if (elemento.dataset.revelar === "esquerda" || elemento.dataset.revelar === "direita") {
+            elemento.classList.add(elemento.dataset.revelar);
+        }
+        elemento.style.transitionDelay = `${(indice % 4) * 60}ms`;
+        observador.observe(elemento);
+    });
+}
+
+function iniciarMenu() {
     const sidebar = document.getElementById("sidebar");
     const menuToggle = document.getElementById("menuToggle");
     const sidebarOverlay = document.getElementById("sidebarOverlay");
@@ -39,4 +111,64 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", () => {
         if (!isMobile() && sidebar.classList.contains("show")) setMenu(false);
     });
-});
+}
+
+function iniciarContadores() {
+    const elementos = document.querySelectorAll("[data-contador]");
+    if (!elementos.length || !("IntersectionObserver" in window)) return;
+
+    const reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const formatar = (elemento, valor) => {
+        const prefixo = elemento.dataset.prefixo || "";
+        const sufixo = elemento.dataset.sufixo || "";
+        elemento.textContent = prefixo + Math.round(valor).toLocaleString("pt-BR") + sufixo;
+    };
+
+    const observador = new IntersectionObserver((entradas) => {
+        entradas.forEach(entrada => {
+            if (!entrada.isIntersecting) return;
+            const elemento = entrada.target;
+            observador.unobserve(elemento);
+
+            const alvo = Number(elemento.dataset.contador);
+            if (!Number.isFinite(alvo) || reduzMovimento) {
+                formatar(elemento, alvo);
+                return;
+            }
+
+            const inicio = performance.now();
+            const duracao = 1400;
+            const passo = (agora) => {
+                const progresso = Math.min(1, (agora - inicio) / duracao);
+                const suave = 1 - Math.pow(1 - progresso, 3);
+                formatar(elemento, alvo * suave);
+                if (progresso < 1) requestAnimationFrame(passo);
+            };
+            requestAnimationFrame(passo);
+        });
+    }, { threshold: 0.4 });
+
+    elementos.forEach(elemento => observador.observe(elemento));
+}
+
+function iniciarBtnTopo() {
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "btn-topo";
+    botao.setAttribute("aria-label", "Voltar ao topo");
+    botao.innerHTML = '<i class="bi bi-arrow-up" aria-hidden="true"></i>';
+    document.body.appendChild(botao);
+
+    const atualizar = () => {
+        botao.classList.toggle("mostrar", window.scrollY > 600);
+    };
+
+    window.addEventListener("scroll", atualizar, { passive: true });
+    atualizar();
+
+    botao.addEventListener("click", () => {
+        const reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduzMovimento ? "auto" : "smooth" });
+    });
+}

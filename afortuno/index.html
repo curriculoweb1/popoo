@@ -83,7 +83,7 @@
                     <span>Como funciona o Afortuno</span>
                 </div>
                 <div class="explain-text">
-                    O Afortuno é um <strong>jogo da sorte</strong> onde você escolhe um presente e um multiplicador, envia o presente e aguarda o resultado. Cada jogada custa pontos e, se vencer, seu saldo é premiado conforme o multiplicador escolhido.
+                    O Afortuno é um <strong>jogo da sorte</strong> onde você escolhe um presente e um multiplicador, envia o presente e aguarda o resultado. Cada jogada custa pontos e, se vencer, seu saldo é premiado conforme o multiplicador escolhido. No jogo original, os pontos enviados vão para o <strong>apresentador da live</strong>, que recebe <strong>3% do valor</strong> (e também <strong>70% de cada troca</strong> feita pelo jogador).
                 </div>
                 <div class="explain-simulator">
                     <i class="bi bi-controller"></i>
@@ -91,8 +91,141 @@
                 </div>
                 <div class="explain-warning">
                     ⚠️ <strong>Atenção:</strong> este é um <strong>simulador</strong>. Você pode treinar o quanto quiser, mas os pontos e premiações <strong>não são reais</strong> e <strong>não podem ser sacados ou retirados</strong>. É apenas para praticar e entender como o jogo funciona.
+                    <br><br>
+                    💡 <strong>Como funciona no jogo real:</strong> os pontos podem ser trocados com outros usuários e, ao serem trocados, viram <strong>pontos de saque</strong> — as <strong>moedas rosas</strong>, o nome mais conhecido na plataforma. A troca é <strong>manual</strong>: você escolhe quanto trocar e recebe <strong>70% do valor</strong>. No simulador funciona igual: use o campo de troca no card do saldo. As trocas vão se somando e, mesmo que você perca todas as moedas amarelas depois, o que já foi trocado continua com você.
                 </div>
             </div>
+        </section>
+
+        <!-- AULAS: ENTENDA E ANALISE OS DADOS -->
+        <section class="aula-card" aria-labelledby="aulaTitle">
+            <h2 class="aula-title" id="aulaTitle">🎓 Aprenda a analisar os dados</h2>
+            <p class="aula-intro">
+                Esta parte é uma escola dentro do jogo. Aqui você aprende, do zero, o que é
+                um algoritmo, o que é probabilidade e o que é estatística — em linguagem
+                simples, como se estivesse aprendendo pela primeira vez. Lembre-se: o painel
+                de estatísticas existe só neste simulador de treino, não no jogo original —
+                é ele que deixa a análise possível. O melhor jeito de aprender é fazendo:
+                abra cada card, leia com calma e teste no simulador logo abaixo.
+            </p>
+
+            <details class="aula-item" open>
+                <summary>1. Comece testando o simulador</summary>
+                <div class="aula-corpo">
+                    <p>Antes de qualquer explicação, faça isto:</p>
+                    <ul>
+                        <li>Atualize a página para o painel de estatísticas ficar zerado.</li>
+                        <li>Escolha o multiplicador <strong>1x</strong> e jogue <strong>10 vezes</strong>.</li>
+                        <li>Observe o painel depois de cada jogada: os números mudam.</li>
+                        <li>Anote (no papel ou no bloco de notas): <strong>jogadas</strong>, <strong>vitórias</strong>, <strong>total investido</strong> e <strong>total premiado</strong>.</li>
+                        <li>Calcule o retorno: <strong>total premiado ÷ total investido × 100</strong>.</li>
+                    </ul>
+                    <p class="aula-missao">Missão: o número que você calculou chegou perto de 85%? Se fugiu muito, não se preocupe — nos próximos cards você vai entender exatamente por que isso acontece com poucas jogadas. Guarde o seu resultado.</p>
+                </div>
+            </details>
+
+            <details class="aula-item">
+                <summary>2. O que é um algoritmo?</summary>
+                <div class="aula-corpo">
+                    <p><strong>Algoritmo é uma receita.</strong> Pense num bolo: quebrar os ovos, misturar, assar. A ordem dos passos importa — se assar antes de misturar, o bolo dá errado. Um algoritmo é a mesma ideia, só que com números: uma sequência de passos que o computador segue para chegar a um resultado.</p>
+                    <p>O algoritmo do Afortuno, em passos simples:</p>
+                    <ul>
+                        <li>1. Você escolhe um presente (e o preço dele).</li>
+                        <li>2. O jogo desconta o custo da jogada do seu saldo.</li>
+                        <li>3. Ele sorteia um resultado de uma lista já preparada.</li>
+                        <li>4. Se o resultado for prêmio, o valor entra no seu saldo.</li>
+                        <li>5. Tudo é registrado no painel de estatísticas.</li>
+                    </ul>
+                    <p><strong>Analisar um algoritmo</strong> é acompanhar esses passos e olhar muitos resultados para descobrir padrões: o que costuma acontecer, o que é raro e o que é puro azar do momento.</p>
+                    <div class="aula-exemplo">Exemplo de análise: se você joga 100 vezes e perde 70, isso não significa que o algoritmo "quer" te derrotar — significa que a proporção de perdas configurada é cerca de 70%. O algoritmo só segue a receita.</div>
+                </div>
+            </details>
+
+            <details class="aula-item">
+                <summary>3. O que é probabilidade?</summary>
+                <div class="aula-corpo">
+                    <p><strong>Probabilidade é a chance de algo acontecer.</strong> Numa moeda justa, cara e coroa têm 50% de chance cada (metade para cada lado). Mas atenção: 50% não significa que em 2 jogadas vai dar exatamente 1 cara e 1 coroa. Significa que, em <strong>muitas</strong> jogadas, a proporção tende a se aproximar da metade.</p>
+                    <p>Outra imagem: um saco com 3 bolinhas vermelhas e 7 azuis. A chance de tirar vermelha é 3 em 10 (30%). Tirar duas vermelhas seguidas é possível, mas menos provável.</p>
+                    <p>No Afortuno, cada rodada é uma chance de ganhar ou perder. A <strong>taxa de vitória</strong> do painel mostra quantas vitórias aconteceram em relação ao total de jogadas — é a probabilidade observada na prática.</p>
+                    <div class="aula-missao">Pergunta: se você perdeu 5 vezes seguidas, a próxima rodada tem mais chance de vitória? A resposta está no card 6.</div>
+                </div>
+            </details>
+
+            <details class="aula-item">
+                <summary>4. O que é estatística?</summary>
+                <div class="aula-corpo">
+                    <p><strong>Estatística é a arte de contar e organizar resultados</strong> para enxergar o que uma jogada sozinha não mostra. Uma jogada não diz nada; muitas jogadas contam uma história.</p>
+                    <p>Os números do seu painel, explicados um por um:</p>
+                    <ul>
+                        <li><strong>Jogadas</strong>: quantas vezes você apertou o botão.</li>
+                        <li><strong>Vitórias / Derrotas</strong>: quantas vezes ganhou e quantas perdeu.</li>
+                        <li><strong>Taxa de vitória</strong>: vitórias ÷ jogadas. Se jogou 100 e ganhou 30, a taxa é 30%.</li>
+                        <li><strong>Total investido</strong>: a soma de tudo que você gastou.</li>
+                        <li><strong>Total premiado</strong>: a soma de tudo que você ganhou.</li>
+                        <li><strong>RTP</strong>: premiado ÷ investido. Quanto, em média, voltou para cada 100 gastos.</li>
+                        <li><strong>Resultado líquido</strong>: premiado − investido. Positivo = você ganhou; negativo = você perdeu.</li>
+                        <li><strong>Pontos de saque</strong> (moedas rosas): você escolhe quanto trocar no campo de troca. A troca converte moedas amarelas em rosas: 70% do valor vem para você em moedas rosas e 70% também vai para o apresentador. As trocas vão se somando durante a sessão e, mesmo que você perca depois todas as moedas amarelas, as trocas já feitas ficam guardadas.</li>
+                        <li><strong>Maior prêmio</strong>: o maior valor ganho numa única jogada.</li>
+                        <li><strong>Sequência atual</strong>: quantas vitórias ou derrotas seguidas estão acontecendo agora.</li>
+                    </ul>
+                    <div class="aula-exemplo">Exemplo: investiu 10.000 e recebeu 8.500 → RTP de 85% e resultado líquido de −1.500. O RTP conta a média; o líquido conta o que aconteceu com você.</div>
+                </div>
+            </details>
+
+            <details class="aula-item">
+                <summary>5. O RTP: o número mais importante</summary>
+                <div class="aula-corpo">
+                    <p><strong>RTP</strong> quer dizer "Retorno ao Jogador" — em bom português, quanto do que foi apostado volta para quem joga. Ele é calculado assim: <strong>total premiado ÷ total investido</strong>.</p>
+                    <p>Se o RTP fica em torno de 85%, isso quer dizer que, no <strong>longo prazo</strong>, cada 100 pontos apostados tendem a devolver 85. É uma média, não uma regra para cada jogada: uma rodada pode devolver 1.000 e a seguinte devolver 0.</p>
+                    <p>Por isso o RTP de uma sessão curta balança tanto: com 10 jogadas pode dar 0% ou 300%. Só com muitas jogadas o número se aproxima da realidade. <strong>Sortudo no começo não é o mesmo que ganhando no final.</strong></p>
+                    <div class="aula-missao">Missão: jogue poucas vezes e anote o RTP. Depois jogue muitas vezes e anote de novo. Compare: qual dos dois números parece mais "estável"?</div>
+                </div>
+            </details>
+
+            <details class="aula-item">
+                <summary>6. A ilusão do jogador (o sorteio não tem memória)</summary>
+                <div class="aula-corpo">
+                    <p>Nosso cérebro adora ver padrões onde não existe. Estas são as armadilhas mais comuns:</p>
+                    <ul>
+                        <li><strong>"Já perdi 5, agora vai vir vitória."</strong> Falso. Cada rodada é independente: o sorteio não lembra do que aconteceu antes.</li>
+                        <li><strong>"Estou quente hoje."</strong> Uma sequência de vitórias é só uma sequência. Ela não prevê a próxima jogada.</li>
+                        <li><strong>"O maior prêmio foi enorme, então estou ganhando."</strong> Olhe o resultado líquido: um acerto grande pode esconder dezenas de perdas.</li>
+                        <li><strong>"10 jogadas provam alguma coisa."</strong> Não provam. Amostra pequena é como julgar um filme pelo trailer.</li>
+                    </ul>
+                    <p>Essas ideias são normais: somos feitos para procurar padrões. Mas na análise de dados a gente aprende a <strong>duvidar da própria impressão</strong> e a olhar os números.</p>
+                </div>
+            </details>
+
+            <details class="aula-item">
+                <summary>7. Experimentos para fazer no simulador</summary>
+                <div class="aula-corpo">
+                    <p>Faça um de cada vez, anotando os resultados:</p>
+                    <ul>
+                        <li><strong>Experimento A</strong>: 20 jogadas no 1x. Anote taxa de vitória e RTP.</li>
+                        <li><strong>Experimento B</strong>: 20 jogadas no 100x. Anote os mesmos números.</li>
+                        <li><strong>Experimento C</strong>: compare o "maior prêmio" com o "resultado líquido" sessão após sessão. Você consegue explicar por que um pode ser alto e o outro negativo?</li>
+                        <li><strong>Experimento D</strong>: jogue 100 vezes sem mudar de multiplicador e observe o RTP se aproximar do valor de longo prazo.</li>
+                    </ul>
+                    <p class="aula-missao">Perguntas finais: a sorte de poucas jogadas previu o resultado de muitas? A taxa de vitória foi igual entre os multiplicadores? O que você aprendeu observando em vez de adivinhar?</p>
+                </div>
+            </details>
+
+            <details class="aula-item">
+                <summary>8. A parceria dos 3% (estratégia de longo prazo)</summary>
+                <div class="aula-corpo">
+                    <p>No jogo original, quando você "afortuna", os pontos que envia vão para <strong>outro usuário</strong> (o apresentador da live) — mas ele recebe apenas <strong>3% do que foi enviado</strong>. Parece pouco? É aqui que entra a paciência.</p>
+                    <p>Em vez de tentar multiplicar e trocar direto, algumas pessoas fazem <strong>parceria</strong>: uma transmite e a outra afortuna por um longo período. Cada presente rende 3%, e 3% + 3% + 3%... somados em muitas sequências podem virar um saldo grande de troca para o apresentador.</p>
+                    <p>No painel, o campo <strong>"Apresentador recebeu"</strong> mostra isso: 3% de tudo que você investiu. E tem mais: o apresentador também recebe <strong>70% de cada troca</strong> feita pelo jogador (trocou 1.000, ele recebe 700). Se você faz parceria, é esse número que cresce do outro lado.</p>
+                    <div class="aula-exemplo">Para pensar: ganhar rápido no multiplicador é sorte; acumular 3% com paciência é estratégia de longo prazo. Cada caminho tem seu risco e seu tempo — entender os dois é o que te faz escolher com consciência.</div>
+                </div>
+            </details>
+            <details class="aula-item">
+                <summary>9. Conclusão honesta</summary>
+                <div class="aula-corpo">
+                    <p>Analisar dados não é adivinhar o futuro: é entender o que já aconteceu e quais são as chances. O simulador existe para você <strong>treinar o olhar</strong> — aprender a ler um painel, comparar amostras, desconfiar de coincidências e tomar decisões melhores com números.</p>
+                    <p>E a lição mais importante de todas: com RTP abaixo de 100%, no longo prazo o jogo devolve menos do que o total apostado. Por isso ele é um treino de conhecimento, não uma máquina de ganhar dinheiro. Quem entende isso joga com consciência.</p>
+                </div>
+            </details>
         </section>
 
         <section class="balance-card">
@@ -107,6 +240,20 @@
 
             <div class="points">
                 PONTOS
+            </div>
+
+            <div class="rosas">
+                Moedas rosas: <strong id="rosas">0</strong>
+            </div>
+
+            <div class="troca">
+                <label class="troca-label" for="valorTroca">Trocar por moedas rosas</label>
+                <div class="troca-linha">
+                    <input id="valorTroca" type="number" inputmode="numeric" min="1" step="1" placeholder="Valor">
+                    <button id="trocarButton" type="button">Trocar</button>
+                </div>
+                <p class="troca-nota">Você recebe 70% do valor trocado.</p>
+                <p class="troca-msg" id="trocaMsg" aria-live="polite"></p>
             </div>
 
         </section>
@@ -387,9 +534,11 @@
                 <div class="stat-item"><span class="stat-label">Vitórias</span><strong class="stat-value green" id="statVitorias">0</strong></div>
                 <div class="stat-item"><span class="stat-label">Derrotas</span><strong class="stat-value red" id="statDerrotas">0</strong></div>
                 <div class="stat-item"><span class="stat-label">Total investido</span><strong class="stat-value" id="statInvestido">0</strong></div>
+                <div class="stat-item"><span class="stat-label">Apresentador recebeu</span><strong class="stat-value gold" id="statApresentador">0</strong></div>
                 <div class="stat-item"><span class="stat-label">Total premiado</span><strong class="stat-value gold" id="statPremiado">0</strong></div>
                 <div class="stat-item"><span class="stat-label">Retorno (RTP)</span><strong class="stat-value" id="statRtp">0%</strong></div>
                 <div class="stat-item"><span class="stat-label">Resultado líquido</span><strong class="stat-value" id="statLiquido">0</strong></div>
+                <div class="stat-item"><span class="stat-label">Pontos de saque</span><strong class="stat-value green" id="statSaque">0</strong></div>
                 <div class="stat-item"><span class="stat-label">Maior prêmio</span><strong class="stat-value gold" id="statMaiorPremio">0</strong></div>
                 <div class="stat-item"><span class="stat-label">Sequência atual</span><strong class="stat-value" id="statSequencia">—</strong></div>
             </div>
@@ -404,7 +553,7 @@
                     </tbody>
                 </table>
             </div>
-            <p class="stats-note">Estatísticas temporárias: reiniciam ao atualizar a página.</p>
+            <p class="stats-note">Este painel de estatísticas é exclusivo do simulador: no jogo original ele não existe. Ele serve para você analisar os dados e treinar o cérebro. Estatísticas temporárias: reiniciam ao atualizar a página.</p>
         </section>
 
         </main></section>

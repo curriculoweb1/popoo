@@ -1,2 +1,194 @@
-/* Estilos globais compartilhados.
-   As páginas hoje carregam seus próprios CSS em css/style.css. */
+/* =================================
+   ESTILOS GLOBAIS COMPARTILHADOS
+   (não usado na página do Afortuno)
+================================ */
+
+/* BARRA DE PROGRESSO DE LEITURA */
+
+.barra-progresso {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    z-index: 1100;
+    pointer-events: none;
+}
+
+.barra-progresso span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #7c4dff, #00d2ff);
+    transition: width 0.15s linear;
+}
+
+/* REVELAÇÃO AO ROLAR */
+
+.revelar {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.revelar.revelado {
+    opacity: 1;
+    transform: none;
+}
+
+/* ANIMAÇÕES GLOBAIS (feitas em CSS, sem imagens animadas) */
+
+@keyframes flutuar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes pulsar-brilho {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(124, 77, 255, 0.35); }
+    50% { box-shadow: 0 0 0 8px rgba(124, 77, 255, 0); }
+}
+
+@keyframes pulsar-botao {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.18); }
+}
+
+@keyframes quicar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+}
+
+.anim-flutuar {
+    animation: flutuar 4s ease-in-out infinite;
+}
+
+.hero-badge {
+    animation: pulsar-brilho 3s ease-in-out infinite;
+}
+
+.btn-hero {
+    animation: pulsar-botao 2.8s ease-in-out infinite;
+}
+
+.revelar.esquerda {
+    transform: translateX(-32px);
+}
+
+.revelar.direita {
+    transform: translateX(32px);
+}
+
+.revelar.revelado {
+    transform: none;
+}
+
+/* Varredura de luz ao passar o mouse nos cards */
+.possibilidade-card::after,
+.categoria-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+    pointer-events: none;
+}
+
+.possibilidade-card:hover::after,
+.categoria-card:hover::after {
+    left: 130%;
+}
+
+/* SEÇÕES INFORMATIVAS (textos detalhados em cards) */
+
+.secao-info {
+    padding: 80px 20px;
+    background: var(--cor-fundo-secao, #0f0f18);
+}
+
+.secao-info.secao-clara {
+    background: var(--cor-fundo, #0a0a11);
+}
+
+@media (max-width: 600px) {
+    .secao-info {
+        padding: 60px 16px;
+    }
+}
+
+/* SETA QUE CONVIDA A ROLAR */
+
+.indicador-rolagem {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-top: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(162, 156, 255, 0.45);
+    color: #a29cff;
+    text-decoration: none;
+    font-size: 20px;
+    animation: quicar 1.8s ease-in-out infinite;
+}
+
+/* BOTÃO VOLTAR AO TOPO (criado pelo JavaScript) */
+
+.btn-topo {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c4dff, #00d2ff);
+    color: #fff;
+    font-size: 20px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 1050;
+}
+
+.btn-topo.mostrar {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+}
+
+/* ACESSIBILIDADE: MENOS MOVIMENTO */
+
+@media (prefers-reduced-motion: reduce) {
+    .revelar {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .barra-progresso span {
+        transition: none;
+    }
+
+    .anim-flutuar,
+    .hero-badge,
+    .btn-hero,
+    .indicador-rolagem {
+        animation: none !important;
+    }
+
+    .possibilidade-card::after,
+    .categoria-card::after {
+        display: none;
+    }
+}
